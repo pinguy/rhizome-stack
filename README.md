@@ -15,6 +15,27 @@ Read [known limitations](KNOWN_LIMITATIONS.md) before installing on a working ma
 End-to-end runtime testing so far has been on the author's machine; automated
 regressions also run separately, but clean native Linux and WSL2 acceptance is pending.
 
+## What the reference box has actually done
+
+Measured on the author's HP Z440 (Xeon E5-2673 v4, 64 GiB ECC RAM, RTX 3060
+12 GiB + GTX 1660 6 GiB):
+
+- **Voice without using either GPU:** Chatterbox-Nano TTS runs CPU-only and
+  faster-whisper Large-v3 Turbo runs CPU INT8, leaving both GPUs available for
+  language and creative models.
+- **Gyro-S:** 40.4 token/s median on the RTX 3060 alone. Adding the GTX 1660
+  reduced it to 35.4 token/s, so that apparently clever placement was rejected.
+- **Gyro-Coder-L:** 20–23 token/s with the RTX 3060 as the main cache and the
+  GTX 1660 providing useful helper cache for its larger working set.
+- **MiniCPM v4.6:** 136.57 token/s while fully resident on the RTX 3060.
+- **Image and video:** Qwen Image, MiniMax Music, WAN 2.2 and MiniMax H3 have
+  completed through saved Open WebUI chats using serialised GPU hand-off rather
+  than pretending every large runtime can coexist in VRAM.
+
+These are reference-machine results, not minimum requirements or performance
+promises. The measurements, rejected placements and unfinished-experiment
+boundary are in [Reference-machine results](docs/REFERENCE_MACHINE_RESULTS.md).
+
 ## What you get
 
 | Component | Purpose | Included by default? |
