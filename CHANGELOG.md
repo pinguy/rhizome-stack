@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased - 2026-12-06
+
+- Document measured reference-machine voice and GPU results: CPU-only
+  Chatterbox/Whisper placement, Strata's VRAM/RAM/NVMe expert hierarchy,
+  workload-specific dual-GPU results, creative-runtime hand-off and the explicit
+  boundary around an unfinished peer-memory experiment. No live service,
+  model, weight or host configuration changed.
+
 ## 0.1.0-alpha.19 - 2026-11-14
 
 - Add installer-managed, revision-pinned Strata source with Gyro-S and Gyro-M

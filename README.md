@@ -50,6 +50,13 @@ records, logs and machine paths are not. `gpu-unlock` is also installer-managed,
 but only behind an explicit PCI target and boot-risk acknowledgement. The
 installer never reboots the target.
 
+The reference HP Z440 has also produced a useful body of measured results:
+CPU-only on-demand voice without occupying either GPU, local MoE inference with
+a VRAM/RAM/NVMe expert hierarchy, workload-specific use of an RTX 3060 and GTX
+1660, and serialised GPU hand-off across chat, image and video runtimes. The
+numbers, negative results and unfinished-experiment boundary are recorded in
+[Reference-machine results](docs/REFERENCE_MACHINE_RESULTS.md).
+
 ## Images, music and video inside Open WebUI
 
 Qwen Image Desk, MiniMax Music 3 and Video Desk are not limited to their standalone web
@@ -186,6 +193,7 @@ the reference machine.
 - [GLiNER routing advice and the Ornith workforce](docs/WORKFORCE.md)
 - [ComfyUI, Qwen Image Desk, MiniMax Music 3, Video Desk and Cutroom](docs/CREATIVE.md)
 - [Browser showcase: all three desks and Open WebUI media embeds](docs/SHOWCASE.md)
+- [Measured reference-machine voice and GPU results](docs/REFERENCE_MACHINE_RESULTS.md)
 - [Updating and troubleshooting](docs/MAINTENANCE.md)
 - [Native Linux](docs/LINUX.md) · [WSL2](docs/WSL.md)
 - [Changes](CHANGELOG.md) · [Known limitations](KNOWN_LIMITATIONS.md)
