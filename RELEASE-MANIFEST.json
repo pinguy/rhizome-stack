@@ -40,8 +40,8 @@
       "bytes": 5186
     },
     "README.md": {
-      "sha256": "1bbb39efb3199b514cf66b56dd20fdf4695b5f87a2064385a22c4551cdd793df",
-      "bytes": 14133
+      "sha256": "79478c3bb7bce72d2cb6ae75c74f0a6dbe20d4bf39886890eaee6b77dc8346e7",
+      "bytes": 14359
     },
     "SECURITY.md": {
       "sha256": "a96d79fa9316cc2afb1e2f0914e37277c0296348777084d7fefa99184ac94c93",
@@ -716,8 +716,8 @@
       "bytes": 5458
     },
     "docs/INTEGRATIONS.md": {
-      "sha256": "5dfae133ae139e1a775b53e8df6c9bef46e9b3253ddf9da2aa8a2f1b568188ec",
-      "bytes": 11161
+      "sha256": "ca38fad9322f6af46f130ea0808fa5fce4e9235e3bdaead6758f9bd2bb3febe0",
+      "bytes": 11488
     },
     "docs/LINUX.md": {
       "sha256": "6ad573dacf7e787f8ec0c7dd89f0e970e2a1db84f95ad98eae346d970248141c",
@@ -736,8 +736,8 @@
       "bytes": 7433
     },
     "docs/REFERENCE_MACHINE_RESULTS.md": {
-      "sha256": "ad18448a85d02fcc49de6679b47b1a5de6a5c6ac1db1267245271266236ad0f6",
-      "bytes": 6339
+      "sha256": "6445572352a8fff1a7614c5c947fd466ea4c3597faf13e8df072e42d78604d85",
+      "bytes": 6638
     },
     "docs/RELEASE_REVIEW_2026-10-16.md": {
       "sha256": "6675df720672a1ef5f47e5720e0363623245dad411ec18ffdc15d6660399c878",
@@ -752,8 +752,8 @@
       "bytes": 2583
     },
     "docs/STACK_UPDATE_2026-12-10.md": {
-      "sha256": "b6d41565c0f40ffa9c69da1fddbe429fc5e2f855090f2eefd10c34c2c77c8d6c",
-      "bytes": 4036
+      "sha256": "9ce641267474e8437d2c8354be2f8330a73dba38b176d7a53764fc4461ba3d51",
+      "bytes": 6870
     },
     "docs/WORKFORCE.md": {
       "sha256": "f0353f8cb301d88bb486ceca4582e0323fe6ba7f33e62186cc3dfb9e34282a92",

@@ -25,7 +25,11 @@ traffic. This is a capacity-and-bandwidth machine, not a high-end compute box.
 
 ## Voice without occupying either GPU
 
-The default voice path deliberately keeps speech off the GPUs:
+The voice path deliberately keeps speech off the GPUs. As checked on
+10 December, Open WebUI explicitly selects Scylla’s Band (LiteRT/XNNPACK,
+CPU-only, `ink`/`en_gb`, 24 kHz mono). See the
+[current speech setup](STACK_UPDATE_2026-12-10.md#open-webui-speech-scyllas-band-on-cpu).
+The portable voice option and bridge’s engine-less default remain Chatterbox:
 
 - Chatterbox-Nano TTS runs CPU-only and starts on demand;
 - faster-whisper Large-v3 Turbo runs CPU INT8 for speech recognition;

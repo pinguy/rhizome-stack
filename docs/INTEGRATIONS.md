@@ -133,6 +133,11 @@ unit files and endpoint capabilities before sharing it with the stack. The
 stack has not adopted the add-on's entire backend in this release, and the two
 browser/backend paths have not been tested together here.
 
+The reference machine also has the companion’s optional CPU-only Scylla’s Band
+engine installed and explicitly selected in Open WebUI. Its settings and
+provenance are recorded in the [December stack update](STACK_UPDATE_2026-12-10.md#open-webui-speech-scyllas-band-on-cpu).
+Scylla is not bundled or installed by alpha.19.
+
 ## GGUF conversion
 
 Use Converter Studio in its own environment, retain the produced GGUF, then

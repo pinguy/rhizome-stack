@@ -58,6 +58,57 @@ medians. Compared route requests had different prompt sizes (28,467 tokens via
 the agent bridge; 11,524 direct), so they do not establish a controlled speedup
 ratio. No engine tuning flags were changed for this integration.
 
+## Open WebUI speech: Scylla’s Band on CPU
+
+The live Open WebUI TTS selection was checked on 10 December: it explicitly
+selects **Scylla’s Band**, not the bridge’s Chatterbox-Nano default. Speech stays
+on CPU so it does not take VRAM from Strata or the creative models.
+
+| Setting | Reference deployment |
+| --- | --- |
+| Open WebUI TTS engine | `openai` (API compatibility, not a remote OpenAI speech request) |
+| API base URL | `http://127.0.0.1:8010/v1` — shared local audio bridge |
+| Model field | `tts-1` — compatibility label, not the underlying model identity |
+| Voice | `ink` |
+| Additional request parameters | `{"engine":"scyllasband","language":"en_gb"}` |
+| Backend | Scylla’s Band `v4-20261106`, LiteRT/XNNPACK, CPU-only |
+| Backend endpoint | `http://127.0.0.1:8022` |
+| Output | 24,000 Hz, mono |
+| Reference-machine threads | 28; a local setting, not a universal optimum |
+| Lifetime | Starts on demand; exits after 1,200 seconds idle |
+
+Use the bridge credential configured on your own installation; no credential,
+voice recording or model weights are included here. These settings require the
+Scylla-capable companion bridge; they do not add Scylla support to the older
+portable bridge by themselves.
+
+Live backend health reported `device=cpu`, `gpu_enabled=false`, `backend=litert`
+and `default_voice=ink`. The bridge was healthy and exposed Scylla as available.
+This update checked configuration and health, not a new audible browser test.
+Earlier integration acceptance measured a warm 7.424-second WAV generated in
+0.750 seconds and a cold on-demand bridge request in 4.756 seconds. Those are
+historical single-canary measurements, not fresh benchmarks or cross-machine
+performance guarantees. Open WebUI receives a complete WAV per API request;
+this is not genuine incremental audio streaming.
+
+The bridge still chooses **Chatterbox-Nano** when no engine is specified. That
+is a default-selection rule, not automatic failover from a failed Scylla request.
+The portable stack already includes Chatterbox-Nano CPU service code, Voice Lab
+and a downloader for `ResembleAI/chatterbox-nano`; Scylla’s Band is a separately
+installed reference-machine integration, **not an alpha.19 installer feature**.
+
+Source/provenance from the integration receipt:
+
+- [Scylla’s Band upstream](https://github.com/lowkeytea/scyllasband), revision
+  `1b8482fee277c1e864d46f3a9983a59b3bf29203`.
+- Model bundle: `spybyscript/scyllasband`, revision
+  `b0fe862261f24923fe94eb5527e5e4f64285c93a`.
+- [Chatterbox TTS companion](https://github.com/pinguy/chatterbox-tts-addon),
+  reviewed integration revision `4e286833163295327353b33c77437cf8bed619a0`.
+
+Do not install both projects’ complete audio backends over one another: they
+share service names and ports. See [integration ownership](INTEGRATIONS.md#chatterbox).
+
 ## Evidence and remaining boundaries
 
 Local source receipts: `qwen4-openclaw-dream-routing-20261210/REPORT.md` and

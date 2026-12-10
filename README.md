@@ -17,7 +17,7 @@ regressions also run separately, but clean native Linux and WSL2 acceptance is p
 
 ## December update and reasoning research
 
-- [10 December reference-stack update](docs/STACK_UPDATE_2026-12-10.md): Qwen4 on Strata, dreaming and direct Open WebUI telemetry, with 512K context retained. These are local integration results, not new alpha.19 installer defaults.
+- [10 December reference-stack update](docs/STACK_UPDATE_2026-12-10.md): Qwen4 on Strata, dreaming, direct Open WebUI telemetry and CPU-only Scylla’s Band speech, with 512K context retained. These are local integration results, not new alpha.19 installer defaults.
 - [BPPF Cognitive Objective](docs/BPPF.md): proposed Bayes–Popper–Pólya–Feynman evaluation and training objective. Not yet implemented or experimentally validated.
 
 ## What the reference box has actually done
@@ -25,9 +25,10 @@ regressions also run separately, but clean native Linux and WSL2 acceptance is p
 Measured on the author's HP Z440 (Xeon E5-2673 v4, 64 GiB ECC RAM, RTX 3060
 12 GiB + GTX 1660 6 GiB):
 
-- **Voice without using either GPU:** Chatterbox-Nano TTS runs CPU-only and
-  faster-whisper Large-v3 Turbo runs CPU INT8, leaving both GPUs available for
-  language and creative models.
+- **Voice without using either GPU:** Open WebUI selects Scylla’s Band TTS
+  (LiteRT/XNNPACK, `ink` British-English voice) on CPU. Chatterbox-Nano remains
+  the bridge’s engine-less default and the packaged voice option; faster-whisper
+  Large-v3 Turbo runs CPU INT8. See the [speech setup and evidence](docs/STACK_UPDATE_2026-12-10.md#open-webui-speech-scyllas-band-on-cpu).
 - **Gyro-S:** 40.4 token/s median on the RTX 3060 alone. Adding the GTX 1660
   reduced it to 35.4 token/s, so that apparently clever placement was rejected.
 - **Gyro-Coder-L:** 20–23 token/s with the RTX 3060 as the main cache and the
