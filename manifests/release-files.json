@@ -316,6 +316,8 @@
     "workspace-template/MEMORY.md",
     "workspace-template/SOUL.md",
     "workspace-template/USER.md",
-    "workspace-template/ethics_engine/OpenWebUI_Instructions.txt"
+    "workspace-template/ethics_engine/OpenWebUI_Instructions.txt",
+    "docs/BPPF.md",
+    "docs/STACK_UPDATE_2026-12-10.md"
   ]
 }

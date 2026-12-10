@@ -15,6 +15,11 @@ Read [known limitations](KNOWN_LIMITATIONS.md) before installing on a working ma
 End-to-end runtime testing so far has been on the author's machine; automated
 regressions also run separately, but clean native Linux and WSL2 acceptance is pending.
 
+## December update and reasoning research
+
+- [10 December reference-stack update](docs/STACK_UPDATE_2026-12-10.md): Qwen4 on Strata, dreaming and direct Open WebUI telemetry, with 512K context retained. These are local integration results, not new alpha.19 installer defaults.
+- [BPPF Cognitive Objective](docs/BPPF.md): proposed Bayes–Popper–Pólya–Feynman evaluation and training objective. Not yet implemented or experimentally validated.
+
 ## What the reference box has actually done
 
 Measured on the author's HP Z440 (Xeon E5-2673 v4, 64 GiB ECC RAM, RTX 3060

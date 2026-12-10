@@ -20,8 +20,8 @@
       "bytes": 10139
     },
     "CHANGELOG.md": {
-      "sha256": "23d116d8ecff57ca0de53851f786e31f5d7f6e7fcf93af7f95cb576d9f047a74",
-      "bytes": 19320
+      "sha256": "1b7ccc19cf2dd486c024e2bd97c2a26b9fdc75306fcda0f872b72bc14de6dede",
+      "bytes": 19693
     },
     "CONTRIBUTING.md": {
       "sha256": "2bfbecec36a7d23d4a9bb8b0a585eda9f1c718fe26a83fa53a7df90a9d2d4213",
@@ -40,8 +40,8 @@
       "bytes": 5186
     },
     "README.md": {
-      "sha256": "a285f9abdb3d6877b94b1e528bf24292656e6cd3bdf79faaf9866dcdc985231b",
-      "bytes": 11979
+      "sha256": "1bbb39efb3199b514cf66b56dd20fdf4695b5f87a2064385a22c4551cdd793df",
+      "bytes": 14133
     },
     "SECURITY.md": {
       "sha256": "a96d79fa9316cc2afb1e2f0914e37277c0296348777084d7fefa99184ac94c93",
@@ -687,6 +687,10 @@
       "sha256": "99888ed0bc5f08150c603ff2ae99112b1e6bc228c3c4aabade30ea9317cd6136",
       "bytes": 2545
     },
+    "docs/BPPF.md": {
+      "sha256": "743da8af7d287f90f799970a28c5f7a5d74b85b513b3a87eac7da3dacaa96f1c",
+      "bytes": 7630
+    },
     "docs/CREATIVE.md": {
       "sha256": "50188854a9156ea063df9a68f2bbf151daf3de91066c6efaad7add1e34c68f9e",
       "bytes": 7449
@@ -731,6 +735,10 @@
       "sha256": "1e3e0baa705a6227b90c90fbcfafd560978582ced3b6ab1596ee108b1891a7c5",
       "bytes": 7433
     },
+    "docs/REFERENCE_MACHINE_RESULTS.md": {
+      "sha256": "ad18448a85d02fcc49de6679b47b1a5de6a5c6ac1db1267245271266236ad0f6",
+      "bytes": 6339
+    },
     "docs/RELEASE_REVIEW_2026-10-16.md": {
       "sha256": "6675df720672a1ef5f47e5720e0363623245dad411ec18ffdc15d6660399c878",
       "bytes": 3079
@@ -742,6 +750,10 @@
     "docs/SHOWCASE.md": {
       "sha256": "eccd617c47611a2508796ae644cabaef3c553cad6beebee575034447911df07a",
       "bytes": 2583
+    },
+    "docs/STACK_UPDATE_2026-12-10.md": {
+      "sha256": "b6d41565c0f40ffa9c69da1fddbe429fc5e2f855090f2eefd10c34c2c77c8d6c",
+      "bytes": 4036
     },
     "docs/WORKFORCE.md": {
       "sha256": "f0353f8cb301d88bb486ceca4582e0323fe6ba7f33e62186cc3dfb9e34282a92",
@@ -816,8 +828,8 @@
       "bytes": 247
     },
     "manifests/release-files.json": {
-      "sha256": "824af9d4e5a70b52bda7756115f941bc792738cedb52d645d6e9c4fada689f00",
-      "bytes": 14870
+      "sha256": "fc5ed83aa6909c2a0ebb0eda6ef05987a29f6af7a0f5611258c45ed148a2d531",
+      "bytes": 14970
     },
     "manifests/skills.json": {
       "sha256": "5980ae3aae5b9755d73a7e39b1dafd84f9f8784489a21f6143587a9eb9255b6e",
