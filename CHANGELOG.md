@@ -1,7 +1,10 @@
 # Changelog
 
-## Unreleased - 2026-12-06
+## Unreleased - 2026-12-24
 
+- Record Rhizome's own runtime in the reference results: Qwen4 35B-A3B MoE
+  (q4_K_M) decodes at ~64 token/s median on the RTX 3060 hot tier, with the
+  sparse-active-weights explanation for why the 2016 Xeon platform keeps up.
 - Document measured reference-machine voice and GPU results: CPU-only
   Chatterbox/Whisper placement, Strata's VRAM/RAM/NVMe expert hierarchy,
   workload-specific dual-GPU results, creative-runtime hand-off and the explicit

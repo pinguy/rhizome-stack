@@ -20,8 +20,8 @@
       "bytes": 10139
     },
     "CHANGELOG.md": {
-      "sha256": "1b7ccc19cf2dd486c024e2bd97c2a26b9fdc75306fcda0f872b72bc14de6dede",
-      "bytes": 19693
+      "sha256": "a20f4dafdb807a5c6343f8eba80a0a8e62965d88af81ba82964d43a2090c9e80",
+      "bytes": 19921
     },
     "CONTRIBUTING.md": {
       "sha256": "2bfbecec36a7d23d4a9bb8b0a585eda9f1c718fe26a83fa53a7df90a9d2d4213",
@@ -40,8 +40,8 @@
       "bytes": 5186
     },
     "README.md": {
-      "sha256": "79478c3bb7bce72d2cb6ae75c74f0a6dbe20d4bf39886890eaee6b77dc8346e7",
-      "bytes": 14359
+      "sha256": "5fa60168293e8433847bd744efcf39e41e579c23d2b1f34ed31158fcc84b99bf",
+      "bytes": 14761
     },
     "SECURITY.md": {
       "sha256": "a96d79fa9316cc2afb1e2f0914e37277c0296348777084d7fefa99184ac94c93",
@@ -736,8 +736,8 @@
       "bytes": 7433
     },
     "docs/REFERENCE_MACHINE_RESULTS.md": {
-      "sha256": "6445572352a8fff1a7614c5c947fd466ea4c3597faf13e8df072e42d78604d85",
-      "bytes": 6638
+      "sha256": "16f943e73594a2bf695cb61a811a6e049cc82374d3ba910ff5c4991930c2256e",
+      "bytes": 8375
     },
     "docs/RELEASE_REVIEW_2026-10-16.md": {
       "sha256": "6675df720672a1ef5f47e5720e0363623245dad411ec18ffdc15d6660399c878",
