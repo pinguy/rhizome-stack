@@ -34,10 +34,11 @@ Measured on the author's HP Z440 (Xeon E5-2673 v4, 64 GiB ECC RAM, RTX 3060
 - **Gyro-Coder-L:** 20–23 token/s with the RTX 3060 as the main cache and the
   GTX 1660 providing useful helper cache for its larger working set.
 - **MiniCPM v4.6:** 136.57 token/s while fully resident on the RTX 3060.
-- **Rhizome herself (Qwen4 35B-A3B MoE, q4_K_M):** ~64 token/s median decode
+- **Rhizome herself (Qwen4 MoE, q4_K_M):** ~64 token/s median decode
   (63.0 / 72.5 / 63.8 over three runs, 2026-12-24) on the same RTX 3060, with
   ~11.3 GiB of the model resident in VRAM. Yes, the assistant this repo is
-  named after runs on the "frankly kinda old" box; how that works is in
+  named after runs on the "frankly kinda old" box; how that works, including a
+  tag-vs-metadata parameter-count caveat, is in
   [Reference-machine results](docs/REFERENCE_MACHINE_RESULTS.md#rhizome-herself-qwen4-35b-a3b-moe).
 - **Image and video:** Qwen Image, MiniMax Music, WAN 2.2 and MiniMax H3 have
   completed through saved Open WebUI chats using serialised GPU hand-off rather

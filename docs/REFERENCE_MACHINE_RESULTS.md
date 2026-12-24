@@ -59,7 +59,7 @@ card.
 | Strata Gyro-S with GTX 1660 assisting | 35.4 token/s median | Rejected: slower than the single-GPU placement |
 | Strata Gyro-Coder-L decode | 20–23 token/s | RTX 3060 main cache plus GTX 1660 helper cache |
 | MiniCPM v4.6 decode | 136.57 token/s | RTX 3060, fully GPU-resident |
-| Qwen4 35B-A3B MoE decode (Rhizome's own runtime) | ~64 token/s median (63.0 / 72.5 / 63.8, three runs) | RTX 3060 hot tier (~11.3 GiB resident) plus RAM/NVMe tiers |
+| Qwen4 MoE decode, tagged 35b-a3b (Rhizome's own runtime) | ~64 token/s median (63.0 / 72.5 / 63.8, three runs) | RTX 3060 hot tier (~11.3 GiB resident) plus RAM/NVMe tiers |
 
 The Gyro-S expert pack is about 25.8 GB. In the measured configuration Strata
 kept roughly 5.43 GiB of hot experts in RTX VRAM, about 12 GiB in a resident RAM
@@ -82,12 +82,18 @@ the Strata q4_lite engine. Measured decode is ~64 token/s median on the RTX
 the remainder spread across the RAM and NVMe tiers, the same hierarchy described
 above.
 
+One naming caveat, recorded because this repo records naming caveats: the tag
+says "35b" but Ollama's own metadata reports 56.4B parameters, and the 37 GB
+file size at Q4_K_M is consistent with the metadata rather than the tag. The
+claims below therefore rely on the measured active-parameter behaviour, not on
+the tag name.
+
 Why a 2016-vintage Xeon E5-2673 v4 still holds up here:
 
-- **The model is sparse, not dense.** A3B means roughly 3B active parameters per
-token out of 35B total. Decode speed is bounded by the bandwidth of the *active*
-weights, not the file size, so the machine behaves like a much smaller dense
-model during generation.
+- **The model is sparse, not dense.** The A3B naming denotes roughly 3B active
+  parameters per token. Decode speed is bounded by the bandwidth of the *active*
+  weights, not the file size, so the machine behaves like a much smaller dense
+  model during generation.
 - **Bandwidth, not FLOPS, is the decode bottleneck.** The E5-2673 v4 platform
 moves ~33.6 GiB/s aggregate DRAM traffic (measured above); the RTX 3060 adds
 ~360 GB/s of VRAM bandwidth for the hot tier. Old server DDR4 plus a consumer
