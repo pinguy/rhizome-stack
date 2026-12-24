@@ -154,6 +154,9 @@ def main() -> int:
         check(required in renderer, f"three-line Open WebUI TTS buffer contract is missing: {required}")
     check('wt.length < 2' not in renderer and 'wt.length === 2' not in renderer,
           "two-line Open WebUI TTS startup buffer survived the patch")
+    check('(?:-\\s*){3,}' in renderer and '(?:\\*\\s*){3,}' in renderer and
+          '(?:_\\s*){3,}' in renderer,
+          "Open WebUI TTS still sends Markdown horizontal rules to the speech backend")
     audio_item = next(item for item in renderer_manifest["files"]
                       if item["path"].endswith("BiRapR3q.js"))
     audio_renderer = (ROOT / "patches/open-webui/0.11.0" /

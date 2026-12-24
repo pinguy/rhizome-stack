@@ -4959,7 +4959,11 @@ ${(De = (Ke = m()) == null ? void 0 : Ke.ui) == null ? void 0 : De.response_wate
           x(ue, !0));
         const Mt = $.split(/\r?\n+/)
           .map((wt) => wt.trim())
-          .filter(Boolean);
+          .filter(
+            (wt) =>
+              wt &&
+              !/^(?:(?:-\s*){3,}|(?:\*\s*){3,}|(?:_\s*){3,})$/.test(wt),
+          );
         if (!Mt.length) {
           (M().setProducerActive(!1),
             Xt.info(P().t("No content to speak")),
