@@ -22,6 +22,47 @@ def check(condition: bool, message: str) -> None:
         raise AssertionError(message)
 
 
+def check_tts_line_filter(renderer: str) -> None:
+    """Execute the shipped JavaScript, not a Python copy of its regex."""
+    marker = "const Mt = $.split("
+    check(renderer.count(marker) == 1, "could not locate the Open WebUI TTS line filter")
+    expression = "$.split(" + renderer.split(marker, 1)[1].split(";", 1)[0]
+    cases = [
+        ("rule-only message", "---", []),
+        ("all markers and longer rules", "---\n***\n___\n----\n****\n____", []),
+        ("spaced rules", " - - - \n * * * * \n _\t_\t_ ", []),
+        ("empty and blank lines", " \t \n\r\n", []),
+        ("prose and inline markers", "Hello---world\n***emphasis***\n___name___\n--flag",
+         ["Hello---world", "***emphasis***", "___name___", "--flag"]),
+        ("short, mixed and prefixed markers", "--\n**\n__\n- * -\n- list\n> ---",
+         ["--", "**", "__", "- * -", "- list", "> ---"]),
+        ("mixed CRLF input", "  Before \r\n---\r\n\r\n  After\t", ["Before", "After"]),
+    ]
+    check(shutil.which("node") is not None, "Node is required for the TTS JavaScript regression")
+    syntax = subprocess.run(
+        ["node", "--check", "--input-type=module"], input=renderer,
+        text=True, capture_output=True, timeout=10,
+    )
+    check(syntax.returncode == 0, "Open WebUI renderer syntax: " + syntax.stderr)
+    harness = """
+const {expression, inputs} = JSON.parse(require('node:fs').readFileSync(0, 'utf8'));
+const filter = new Function('$', 'return (' + expression + ');');
+process.stdout.write(JSON.stringify(inputs.map(text => filter(text))));
+"""
+    result = subprocess.run(
+        ["node", "-e", harness],
+        input=json.dumps({"expression": expression, "inputs": [case[1] for case in cases]}),
+        text=True, capture_output=True, timeout=10,
+    )
+    check(result.returncode == 0, "Open WebUI TTS filter execution: " + result.stderr)
+    actual = json.loads(result.stdout)
+    check(len(actual) == len(cases), "Open WebUI TTS regression output count changed")
+    for (name, _, expected), output in zip(cases, actual):
+        check(output == expected,
+              f"Open WebUI TTS {name}: expected {expected!r}, got {output!r}")
+    print("PASS Open WebUI TTS JavaScript syntax and line-filter behaviour")
+
+
 def main() -> int:
     for path in sorted((ROOT / "manifests").glob("*.json")):
         json.loads(path.read_text())
@@ -154,6 +195,7 @@ def main() -> int:
         check(required in renderer, f"three-line Open WebUI TTS buffer contract is missing: {required}")
     check('wt.length < 2' not in renderer and 'wt.length === 2' not in renderer,
           "two-line Open WebUI TTS startup buffer survived the patch")
+    check_tts_line_filter(renderer)
     audio_item = next(item for item in renderer_manifest["files"]
                       if item["path"].endswith("BiRapR3q.js"))
     audio_renderer = (ROOT / "patches/open-webui/0.11.0" /
