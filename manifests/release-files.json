@@ -320,6 +320,14 @@
     "workspace-template/USER.md",
     "workspace-template/ethics_engine/OpenWebUI_Instructions.txt",
     "docs/BPPF.md",
-    "docs/STACK_UPDATE_2026-12-10.md"
+    "docs/STACK_UPDATE_2026-12-10.md",
+    "components/visual_memory/benchmark.py",
+    "components/visual_memory/demo.py",
+    "components/visual_memory/encoder.py",
+    "components/visual_memory/store.py",
+    "components/visual_memory/visual.py",
+    "docs/VISUAL_MEMORY.md",
+    "docs/VISUAL_MEMORY_RESULTS.md",
+    "tests/test_visual_memory.py"
   ]
 }
