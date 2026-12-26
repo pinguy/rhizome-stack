@@ -16,6 +16,7 @@ def main() -> int:
     root.mkdir(parents=True, exist_ok=True)
     for repository, directory in (
         ('ResembleAI/chatterbox-nano', 'chatterbox-nano'),
+        ('CohereLabs/cohere-transcribe-2.0', 'cohere-transcribe-2.0'),
         ('Systran/faster-whisper-large-v3-turbo', 'faster-whisper-large-v3-turbo'),
     ):
         snapshot_download(repo_id=repository, local_dir=root / directory)

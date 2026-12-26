@@ -36,12 +36,12 @@
       "bytes": 1309
     },
     "LICENSES.md": {
-      "sha256": "0356b953bdd84510dace8a709ce2aedefd29af41a688045cd8156e916be65e7d",
-      "bytes": 5186
+      "sha256": "59389a234f50085fde44785f4c09c21736d9f76a0b69659aa027d69ae3f912eb",
+      "bytes": 5324
     },
     "README.md": {
-      "sha256": "a6b3008941c2d13f868ff79d68a722734757661ce6c2afe4e46ef522ace3d01b",
-      "bytes": 14808
+      "sha256": "20e9d86946a963ada8169d0aadb7ce701e67468e44e9c2ef0815ec6d143b42f0",
+      "bytes": 16359
     },
     "SECURITY.md": {
       "sha256": "a96d79fa9316cc2afb1e2f0914e37277c0296348777084d7fefa99184ac94c93",
@@ -66,6 +66,10 @@
     "components/chatterbox_voice_app.py": {
       "sha256": "4a48c6b8ec350d99b24d504b73c4919935fe912700ab208027ca3028f48a19e0",
       "bytes": 17906
+    },
+    "components/cohere-dictate.sh": {
+      "sha256": "bba07115c6b8a3be1d31be5f7913df6927917edd2e4a6bf414cee336d07f9223",
+      "bytes": 8228
     },
     "components/comet_atomic/comet_weightspace.py": {
       "sha256": "bd60f17d8c976358cd2e4980f0004e57c62fd240b4d79d6d76343c10741a6c37",
@@ -480,8 +484,8 @@
       "bytes": 106625
     },
     "components/openwebui_audio_bridge.py": {
-      "sha256": "07ac850c4332fad07a97d80097b86258be8d0b285b7571530114fab73778ea85",
-      "bytes": 19234
+      "sha256": "5d842c7778c6a99e183ec7dc32b893d96c8b8f6377a8063f852ebd1e2af6a7ab",
+      "bytes": 20038
     },
     "components/openwebui_jupyter_idle_guard.sh": {
       "sha256": "dadb4fe1934d9b3ad837947cba4d09352cbc890c08ce4769865d21b31d251db7",
@@ -632,8 +636,12 @@
       "bytes": 8669
     },
     "components/transcribe.sh": {
-      "sha256": "d4aba260bd925feb25cb512f382595a650df9036f4c8121d091519d532de3797",
-      "bytes": 970
+      "sha256": "c5c36a21b88e65a3448e93617d16969e4d3e6a8de171c83f127d45b2a3e4c6e5",
+      "bytes": 845
+    },
+    "components/transcribe_cohere.py": {
+      "sha256": "220b188624e5da7e992ddae52a427afb617ad5a693c59d54d360df373ba43e06",
+      "bytes": 2420
     },
     "components/transcribe_faster_whisper.py": {
       "sha256": "9ad4a6a63f46a40467074439e992ee96759cb9e1433aed6dd7f680f2114040a3",
@@ -660,8 +668,8 @@
       "bytes": 1251
     },
     "config/stack.env.example": {
-      "sha256": "8ad3759efdf1bc088717172bd2d661b3c3ca652d913c60b679ca68c49a526456",
-      "bytes": 3703
+      "sha256": "d978cd289c3e8cebac454056b8a331b4c6cda06190e004c0c3e288a580e1b680",
+      "bytes": 3737
     },
     "config/workforce-support-corpus.jsonl": {
       "sha256": "7f6192ba5e5d386840dd76db296ac4f76d12e103a065755ce9eeaa32a1627464",
@@ -816,8 +824,8 @@
       "bytes": 163
     },
     "manifests/components.json": {
-      "sha256": "d3eaff8496308b913c9984372225733781f7ab4341c5e6791cd81d3b6b83e3ca",
-      "bytes": 1529
+      "sha256": "add4c05dc42d07b980aaeecab60309939117d5e5237cc05aca9ce646cab04957",
+      "bytes": 1560
     },
     "manifests/creative-models.json": {
       "sha256": "5078ccba21eee561aea6fe1f9449fd9eeaa14d2e9103a67d073e06887a12d2ca",
@@ -828,8 +836,8 @@
       "bytes": 247
     },
     "manifests/release-files.json": {
-      "sha256": "fc5ed83aa6909c2a0ebb0eda6ef05987a29f6af7a0f5611258c45ed148a2d531",
-      "bytes": 14970
+      "sha256": "f5f7798dfe6ac59bbcbe1c1eea923d8e6c6924ea551f29b6dc32943299c9577f",
+      "bytes": 15045
     },
     "manifests/skills.json": {
       "sha256": "5980ae3aae5b9755d73a7e39b1dafd84f9f8784489a21f6143587a9eb9255b6e",
@@ -856,7 +864,7 @@
       "bytes": 329
     },
     "patches/open-webui/0.11.0/manifest.json": {
-      "sha256": "0f3b6e4618ac02a085a426ddd75d5cb8097420a5e43ae13ccf821b452586a96a",
+      "sha256": "622e160072b45a35a286c3b7306f43ce46b1f54fddf7a296d7d057def5a03940",
       "bytes": 5700
     },
     "patches/open-webui/0.11.0/open_webui__frontend___app__immutable__chunks__BEpREC_0.js.replacement.txt": {
@@ -864,8 +872,8 @@
       "bytes": 561372
     },
     "patches/open-webui/0.11.0/open_webui__frontend___app__immutable__chunks__Bd1cmSN4.js.replacement.txt": {
-      "sha256": "28f7c70b2f39297ec060d5b44d31b8e542e3a2c50be5b0e04543e43bb8fc8cf7",
-      "bytes": 383438
+      "sha256": "b525361c6c061dc9076ff92e070e8604087a52fc5cf8a1cc4ec67ed46d305539",
+      "bytes": 383555
     },
     "patches/open-webui/0.11.0/open_webui__frontend___app__immutable__chunks__BiRapR3q.js.replacement.txt": {
       "sha256": "c29aa5b2b41cda630182f062a0876614b0708cf588f08c652854e8e90ed2962c",
@@ -1112,12 +1120,12 @@
       "bytes": 36206
     },
     "tests/test_setup_regressions.py": {
-      "sha256": "aa0f3f679b273877cb0b8c8366ccd2887b97047b7032721252121bde9f568acd",
-      "bytes": 21884
+      "sha256": "087f086cbe0b8b2128894ac321e8b90459d35d75b21a3ff8bc4fabefba029f32",
+      "bytes": 21923
     },
     "tests/test_static.py": {
-      "sha256": "c8cb376a35ea3112fa7510a40f4630a69c41d6a787e4f78a5db82a9f6d1c5944",
-      "bytes": 16537
+      "sha256": "95dd2c551b5f54fa6bd91e07ccfdb425d38c4ce1f4965f5830f0111a75ca1b8d",
+      "bytes": 18803
     },
     "tests/test_voice_runtime.py": {
       "sha256": "569f37120fa56ba5bce6f9e9d77f2e00b243b277b29de1e51d669d1f697e5af8",
@@ -1200,8 +1208,8 @@
       "bytes": 988
     },
     "tools/fetch_voice_models.py": {
-      "sha256": "403caa1132c99cc5b720d142767fb6750ee505b136aa00d6bd878d3a51a91ed0",
-      "bytes": 944
+      "sha256": "8cdb12d041cf18f9053d2c6afbe30d4ad8b048775a4548003c6f79aadc7ae2ca",
+      "bytes": 1015
     },
     "tools/file_utils.py": {
       "sha256": "78a0cf25f52a09ddde71c88e7e2f27b1d41b854c94cc6c12a38583e2705ad48e",
@@ -1220,8 +1228,8 @@
       "bytes": 937
     },
     "tools/install.py": {
-      "sha256": "962884cbc76c1713d79d330b2c06a1ccaa0baae8b3cc844f04bc906641fb7d3b",
-      "bytes": 45420
+      "sha256": "e835437a7407a542860e04c8a45f5354f665b4746ed05eb3c37a0c7fca1d5fd1",
+      "bytes": 45788
     },
     "tools/privacy_audit.py": {
       "sha256": "ebfc9f090262d1b1d76271097185968bb8ab78535eb7fa1229e4ae413f9acee2",

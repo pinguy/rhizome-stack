@@ -158,6 +158,8 @@
     "components/sync_openwebui_memory.py",
     "components/strata_peer_unload.py",
     "components/templates/chatterbox_voice_app.html",
+    "components/cohere-dictate.sh",
+    "components/transcribe_cohere.py",
     "components/transcribe.sh",
     "components/transcribe_faster_whisper.py",
     "components/whisper_worker.py",

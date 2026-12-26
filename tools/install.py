@@ -499,6 +499,12 @@ def install_voice(runner: Runner, download_models: bool) -> None:
     pip = venv / "bin/pip"
     runner.run([str(pip), "install", "--index-url", "https://download.pytorch.org/whl/cpu", "torch==2.10.0"])
     runner.run([str(pip), "install", "-r", str(PROJECT / "components/requirements-voice.txt")])
+    cohere = STACK_ROOT / "venvs/cohere"
+    if not cohere.exists():
+        runner.run([RUNTIME_PYTHON, "-m", "venv", str(cohere)])
+    cohere_pip = str(cohere / "bin/pip")
+    runner.run([cohere_pip, "install", "--index-url", "https://download.pytorch.org/whl/cpu", "torch==2.13.0"])
+    runner.run([cohere_pip, "install", "transformers==5.27.1", "librosa==1.0.1"])
     source = STACK_ROOT / "src/chatterbox"
     if not source.exists():
         runner.run(["git", "clone", "--filter=blob:none", "https://github.com/resemble-ai/chatterbox.git", str(source)])

@@ -1,36 +1,23 @@
 #!/bin/bash
 set -euo pipefail
-
-if [ $# -ne 1 ]; then
-  echo "Usage: $0 <input_audio_file>"
+if [[ $# != 1 ]]; then
+  echo "Usage: $0 <input_audio_file>" >&2
   exit 1
 fi
-
-SCRIPT_DIR=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
-
-INPUT_FILE="$1"
-TEMP_WAV="/tmp/temp_audio.wav"
-FINAL_WAV="/tmp/output.wav"
-TRANSCRIPT_OUT="$SCRIPT_DIR/transcript.txt"
-
-cleanup() {
-  rm -f "$TEMP_WAV" "$FINAL_WAV"
-}
-trap cleanup EXIT
-
-# Step 0: Convert to WAV
-echo "Step 0: Convert to WAV"
-ffmpeg -y -i "$INPUT_FILE" -vn -acodec pcm_s16le -ar 16000 -ac 1 "$TEMP_WAV"
-
-echo "Steps 1-3: Preserve broadband audio for Whisper"
-cp "$TEMP_WAV" "$FINAL_WAV"
-
-# Step 4: Run Transcription
-echo "Step 4: Run Whisper transcription"
-${HOME}/.local/share/rhizome-stack/venvs/voice/bin/python \
-  "$SCRIPT_DIR/transcribe_faster_whisper.py" "$FINAL_WAV" "$TRANSCRIPT_OUT"
-
-# Retention safety: keep at most the newest audio file in TTS_SST
-if [ -x "$SCRIPT_DIR/enforce_audio_retention.sh" ]; then
-  "$SCRIPT_DIR/enforce_audio_retention.sh" >/dev/null 2>&1 || true
+components=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
+case "${STT_BACKEND:-cohere-transcribe-2.0}" in
+  cohere-transcribe-2.0)
+    python=${COHERE_PYTHON:-$components/../venvs/cohere/bin/python}
+    script=transcribe_cohere.py ;;
+  whisper)
+    python=${WHISPER_PYTHON:-$components/../venvs/voice/bin/python}
+    script=transcribe_faster_whisper.py ;;
+  *) echo "Unknown STT_BACKEND: $STT_BACKEND" >&2; exit 2 ;;
+esac
+wav=$(mktemp --suffix=.wav)
+trap 'rm -f "$wav"' EXIT
+ffmpeg -loglevel error -y -i "$1" -vn -ar 16000 -ac 1 "$wav"
+"$python" "$components/$script" "$wav" "$components/transcript.txt"
+if [[ -x "$components/enforce_audio_retention.sh" ]]; then
+  "$components/enforce_audio_retention.sh" >/dev/null 2>&1 || true
 fi

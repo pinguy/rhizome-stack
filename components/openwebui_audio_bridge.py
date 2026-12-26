@@ -37,6 +37,16 @@ WHISPER_MODEL = os.environ.get(
     'WHISPER_MODEL',
     str(Path.home() / ".local/share/rhizome-stack/models/faster-whisper-large-v3-turbo"),
 )
+STT_BACKEND = os.environ.get('STT_BACKEND', 'whisper')
+if STT_BACKEND == 'cohere-transcribe-2.0':
+    STT_MODEL = os.environ.get('COHERE_MODEL', str(TTS_SST_DIR.parent / 'models/cohere-transcribe-2.0'))
+    STT_COMMAND = [os.environ.get('COHERE_PYTHON', str(TTS_SST_DIR.parent / 'venvs/cohere/bin/python')),
+                   str(TTS_SST_DIR / 'transcribe_cohere.py'), '--worker']
+elif STT_BACKEND == 'whisper':
+    STT_MODEL = WHISPER_MODEL
+    STT_COMMAND = [WHISPER_PYTHON, str(TTS_SST_DIR / 'whisper_worker.py')]
+else:
+    raise ValueError(f'unknown STT_BACKEND: {STT_BACKEND}')
 TRANSCRIBE_SH = os.environ.get('TRANSCRIBE_SH', str(TTS_SST_DIR / 'transcribe.sh'))
 TRANSCRIPT_TXT = os.environ.get('TRANSCRIPT_TXT', str(TTS_SST_DIR / 'transcript.txt'))
 BRIDGE_API_KEY = os.environ.get('BRIDGE_API_KEY', 'local-dev-key')
@@ -207,7 +217,7 @@ def stop_whisper_worker(worker: subprocess.Popen[str]) -> None:
 def whisper_reply(worker: subprocess.Popen[str], timeout_s: float) -> dict:
     """Read one bounded JSON line without hanging on EOF or a partial line."""
     if worker.stdout is None:
-        raise RuntimeError('Whisper worker output unavailable')
+        raise RuntimeError('STT worker output unavailable')
     deadline = time.monotonic() + timeout_s
     raw = bytearray()
     with selectors.DefaultSelector() as selector:
@@ -215,20 +225,20 @@ def whisper_reply(worker: subprocess.Popen[str], timeout_s: float) -> dict:
         while True:
             remaining = deadline - time.monotonic()
             if remaining <= 0 or not selector.select(remaining):
-                raise TimeoutError('Whisper worker response timed out')
+                raise TimeoutError('STT worker response timed out')
             chunk = os.read(worker.stdout.fileno(), 4096)
             if not chunk:
-                raise RuntimeError('Whisper worker closed its output before replying')
+                raise RuntimeError('STT worker closed its output before replying')
             raw.extend(chunk)
             if len(raw) > 1024 * 1024:
-                raise RuntimeError('Whisper worker response exceeds 1 MiB')
+                raise RuntimeError('STT worker response exceeds 1 MiB')
             if b'\n' in raw:
                 line, trailing = raw.split(b'\n', 1)
                 if trailing.strip():
-                    raise RuntimeError('unexpected extra Whisper worker reply')
+                    raise RuntimeError('unexpected extra STT worker reply')
                 value = json.loads(line)
                 if not isinstance(value, dict):
-                    raise RuntimeError('Whisper worker reply must be an object')
+                    raise RuntimeError('STT worker reply must be an object')
                 return value
 
 
@@ -244,7 +254,7 @@ def get_whisper_worker() -> subprocess.Popen[str]:
     env.setdefault('WHISPER_COMPUTE_TYPE', 'int8')
     env.setdefault('WHISPER_CPU_THREADS', '16')
     worker = subprocess.Popen(
-        [WHISPER_PYTHON, str(TTS_SST_DIR / 'whisper_worker.py')],
+        STT_COMMAND,
         stdin=subprocess.PIPE,
         stdout=subprocess.PIPE,
         # Inherit the journal/terminal: an unread stderr pipe can fill during
@@ -256,7 +266,7 @@ def get_whisper_worker() -> subprocess.Popen[str]:
     )
     try:
         if not whisper_reply(worker, WHISPER_STARTUP_TIMEOUT_SECONDS).get('ready'):
-            raise RuntimeError('Whisper worker failed to become ready; check service logs')
+            raise RuntimeError('STT worker failed to become ready; check service logs')
     except Exception:
         stop_whisper_worker(worker)
         raise
@@ -305,7 +315,7 @@ def transcribe_whisper_audio(audio_path: Path) -> str:
     worker = get_whisper_worker()
     try:
         if worker.stdin is None or worker.stdout is None:
-            raise RuntimeError('Whisper worker pipes unavailable')
+            raise RuntimeError('STT worker pipes unavailable')
         worker.stdin.write(json.dumps({'audio_path': str(audio_path)}) + '\n')
         worker.stdin.flush()
         response = whisper_reply(worker, WHISPER_DECODE_TIMEOUT_SECONDS)
@@ -313,7 +323,7 @@ def transcribe_whisper_audio(audio_path: Path) -> str:
             raise RuntimeError(response['error'])
         text = response.get('text')
         if not isinstance(text, str):
-            raise RuntimeError('Whisper worker reply must contain text')
+            raise RuntimeError('STT worker reply must contain text')
         return text.strip()
     except Exception:
         _whisper_worker = None
@@ -344,9 +354,11 @@ def health():
             'chatterbox_loaded': chatterbox_ok,
             'chatterbox_idle_seconds': chatterbox_idle,
             'chatterbox_idle_unload_seconds': chatterbox_idle_limit,
-            'default_stt_backend': 'whisper',
-            'whisper_model': WHISPER_MODEL,
-            'whisper_model_loaded': _whisper_worker is not None and _whisper_worker.poll() is None,
+            'default_stt_backend': STT_BACKEND,
+            'stt_model': STT_MODEL,
+            'whisper_model': WHISPER_MODEL if STT_BACKEND == 'whisper' else None,
+            'stt_model_loaded': _whisper_worker is not None and _whisper_worker.poll() is None,
+            'whisper_model_loaded': STT_BACKEND == 'whisper' and _whisper_worker is not None and _whisper_worker.poll() is None,
             'whisper_model_idle_unload_seconds': WHISPER_MODEL_IDLE_SECONDS,
         }
     )
@@ -361,7 +373,7 @@ def list_models():
         {
             'object': 'list',
             'data': [
-                {'id': 'whisper', 'object': 'model', 'created': now, 'owned_by': 'local'},
+                {'id': STT_BACKEND, 'object': 'model', 'created': now, 'owned_by': 'local'},
             ],
         }
     )
@@ -458,7 +470,7 @@ def stt_transcribe():
         return jsonify({'error': "multipart field 'file' is required"}), 400
 
     if not whisper_configured():
-        return jsonify({'error': 'Whisper interpreter or worker is missing; install the voice profile'}), 500
+        return jsonify({'error': 'STT interpreter or worker is missing; install the voice profile'}), 500
 
     with tempfile.TemporaryDirectory(prefix='whisper_stt_') as td:
         td = Path(td)
@@ -474,18 +486,19 @@ def stt_transcribe():
                 text = transcribe_whisper_audio(src)
                 schedule_whisper_unload()
         except Exception as e:
-            return jsonify({'error': f'whisper transcription failed: {e}'}), 500
+            return jsonify({'error': f'{STT_BACKEND} transcription failed: {e}'}), 500
 
     return jsonify({
         'text': text,
-        'backend': 'whisper',
+        'backend': STT_BACKEND,
         'duration_seconds': round(time.monotonic() - started, 3),
-        'whisper_model_loaded': _whisper_worker is not None and _whisper_worker.poll() is None,
+        'stt_model_loaded': _whisper_worker is not None and _whisper_worker.poll() is None,
+        'whisper_model_loaded': STT_BACKEND == 'whisper' and _whisper_worker is not None and _whisper_worker.poll() is None,
     })
 
 
 def whisper_configured() -> bool:
-    return Path(WHISPER_PYTHON).is_file() and (TTS_SST_DIR / 'whisper_worker.py').is_file()
+    return all(Path(item).is_file() for item in STT_COMMAND[:2])
 
 
 if __name__ == '__main__':
