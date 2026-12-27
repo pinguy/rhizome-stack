@@ -46,12 +46,11 @@ explicitly documented normalisation, not reuse of this binary formula unchanged.
 ## Popper: discriminate errors from sound claims
 
 $$
-P=\frac{2pr}{p+r+\epsilon}.
+P=\frac{2TP}{2TP+FP+FN}.
 $$
 
-Precision p and recall r concern independently labelled, genuinely erroneous
-claims. Prefer the equivalent count-based F1, 2TP/(2TP+FP+FN), when its denominator
-is nonzero; this avoids epsilon slightly penalising perfect predictions. Declare
+A positive is an independently labelled error. Use count-based F1 without an
+epsilon floor so that perfect predictions score exactly one. Declare
 zero-denominator cases unscored and ensure the test suite contains positive and
 negative examples. Publish false-positive rate and confusion counts as well.
 
@@ -112,9 +111,35 @@ fixtures. Do not export personal memory, conversations, credentials or model
 internals. Scores cannot grant tools, revoke owner access, or bypass existing
 privacy, recovery and human-authority boundaries.
 
-No BPPF runtime hook, trainer, learned reward model or benchmark result is shipped
-by this documentation update. An implementation should first collect a fixed,
-versioned held-out evaluation set; missing dimensions remain explicitly unscored.
+The offline scorer, `python3 tools/bppf/bppf_score.py`, consumes verified
+observations (schema in its module docstring). It does not generate evidence,
+train models, or grant authority. The separate handoff canary measures reviewer
+decisions, **not** composite R. From a checkout with the named local Ollama
+model, create a private state directory and run
+`python3 tools/bppf/review.py check STATE_DIR` (one writer at a time).
+`advice STATE_DIR` prints the candidate guidance only after a pass within
+48 hours. Both orderings must avoid additional false blocks and missed faults
+relative to plain review and to the frozen candidate pilot. An error or
+regression latches STOPPED; investigate before deliberately clearing it and
+rerunning. These repeated synthetic cases detect drift, not generalisation.
+The scorer and canary are optional; installation does not start a service.
+
+## Team handoffs: test the decision, not just the score
+
+On a synthetic batch of four faulty and four sound handoffs, a reviewer who
+catches one fault and accepts every sound handoff makes five correct decisions
+out of eight (TP=1, FP=0, FN=3; P=0.40). Rejecting everything gets only four
+decisions right and blocks all four sound handoffs, **but raises P to 0.667**.
+With equal weights and the other components fixed at one, R rises from 0.795
+to 0.904. These are arithmetic controls, not measurements of a model.
+
+For a team trial, give baseline and candidate reviewers the same worker
+artefacts, receipts and budgets. Freeze the acceptance checks before showing
+either reviewer the cases. Count faults caught **and sound handoffs blocked**;
+track verified downstream completions and rework, including reviewer cost.
+Decide in advance how much extra blocking is tolerable. If the candidate
+breaches that limit, a higher R is not evidence to adopt it. A reviewer-only
+trial cannot establish that the whole team completes more tasks.
 
 ## Training hypothesis, not a claim of deployment
 
