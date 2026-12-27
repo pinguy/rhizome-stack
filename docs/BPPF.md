@@ -111,9 +111,18 @@ fixtures. Do not export personal memory, conversations, credentials or model
 internals. Scores cannot grant tools, revoke owner access, or bypass existing
 privacy, recovery and human-authority boundaries.
 
-No BPPF runtime hook, trainer, learned reward model or benchmark result is shipped
-by this documentation update. An implementation should first collect a fixed,
-versioned held-out evaluation set; missing dimensions remain explicitly unscored.
+The offline scorer, `python3 tools/bppf/bppf_score.py`, consumes verified
+observations (schema in its module docstring). It does not generate evidence,
+train models, or grant authority. The separate handoff canary measures reviewer
+decisions, **not** composite R. From a checkout with the named local Ollama
+model, create a private state directory and run
+`python3 tools/bppf/review.py check STATE_DIR` (one writer at a time).
+`advice STATE_DIR` prints the candidate guidance only after a pass within
+48 hours. Both orderings must avoid additional false blocks and missed faults
+relative to plain review and to the frozen candidate pilot. An error or
+regression latches STOPPED; investigate before deliberately clearing it and
+rerunning. These repeated synthetic cases detect drift, not generalisation.
+The scorer and canary are optional; installation does not start a service.
 
 ## Team handoffs: test the decision, not just the score
 
