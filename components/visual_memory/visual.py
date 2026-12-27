@@ -12,6 +12,17 @@ from store import Store
 HERE = Path(__file__).resolve().parent
 
 
+def feature_enabled():
+    """RHIZOME_VISUAL_ENABLED must be exactly '1'. Default off: no tool, no archive."""
+    return os.environ.get("RHIZOME_VISUAL_ENABLED", "") == "1"
+
+
+def route_confirmed_local():
+    """Fail closed: the operator must declare RHIZOME_VISUAL_ROUTE=local before any
+    retrieval. Remote, unknown, or unset all deny (work order step 4, 2026-12-27)."""
+    return os.environ.get("RHIZOME_VISUAL_ROUTE", "") == "local"
+
+
 @lru_cache(maxsize=1)
 def encoder():
     from encoder import Encoder
@@ -43,6 +54,10 @@ def archive_search(query, budget, min_dense):
 
 
 def recall(image="", text="", threshold=.72, budget=4, mode="combined", min_dense=.35):
+    if not feature_enabled():
+        raise ValueError("unavailable: visual_recall flag is off (RHIZOME_VISUAL_ENABLED != 1)")
+    if not route_confirmed_local():
+        raise PermissionError("denied-route: RHIZOME_VISUAL_ROUTE is not 'local'; retrieval refused before archive or image access")
     if not 0 < min_dense <= 1 or len(text) > 1024:
         raise ValueError("invalid text length or archive threshold")
     frame = encoder().encode(image) if image else None
@@ -67,6 +82,8 @@ def recall(image="", text="", threshold=.72, budget=4, mode="combined", min_dens
 
 
 def serve():
+    if not feature_enabled():
+        raise SystemExit("visual_recall disabled: set RHIZOME_VISUAL_ENABLED=1 to start the server")
     from mcp.server.fastmcp import FastMCP
     server = FastMCP("Rhizome experimental visual recall")
 
