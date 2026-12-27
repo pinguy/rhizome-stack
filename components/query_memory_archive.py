@@ -726,7 +726,10 @@ def query_archive(args: argparse.Namespace) -> dict[str, Any]:
 
     model_name = args.model
     if model_name == "auto":
-        model_name = _manifest_model(paths) or DEFAULT_MODEL
+        declared_model = _manifest_model(paths)
+        if getattr(args, "require_manifest_model", False) and not declared_model:
+            raise ValueError("archive must declare its embedding model")
+        model_name = declared_model or DEFAULT_MODEL
     model = SentenceTransformer(model_name, device=args.device)
     vector = model.encode([args.query], normalize_embeddings=True).astype("float32")
     if vector.ndim != 2 or vector.shape[0] != 1:
@@ -783,6 +786,7 @@ def query_archive(args: argparse.Namespace) -> dict[str, Any]:
     for rank, (idx, scoring) in enumerate(selected, start=1):
         result = {
             "rank": rank,
+            "archive_row": idx,
             "score": round(scoring["combined_score"], 8),
             "confidence": scoring["confidence"],
             "uri": _memory_uri(metadata[idx], idx, args.archive),
@@ -848,6 +852,7 @@ def query_archive(args: argparse.Namespace) -> dict[str, Any]:
             "name": args.archive,
             "entries": int(index.ntotal),
             "dimensions": int(index.d),
+            "inner_product": index.metric_type == faiss.METRIC_INNER_PRODUCT,
             "model": model_name,
         },
         "retrieval": {
@@ -890,6 +895,7 @@ def _build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--build-lexical", action="store_true", help="Build the sidecar if missing/stale, then query.")
     parser.add_argument("--rebuild-lexical", action="store_true")
     parser.add_argument("--build-lexical-only", action="store_true")
+    parser.add_argument("--require-manifest-model", action="store_true")
     parser.add_argument("--model", default="auto")
     parser.add_argument("--device", default="cpu")
     return parser

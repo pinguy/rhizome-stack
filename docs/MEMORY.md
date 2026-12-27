@@ -104,3 +104,6 @@ The memory plugin separately resolves the curated Markdown fallback from
 deliberately differ from `memory/archive`. The vector helper has a bounded
 request deadline and response size; spawn failures, hangs and malformed output
 are returned as unavailable so Markdown recall can still operate.
+
+For opt-in, local image-triggered recall without changing the active memory slot,
+see the [visual associative memory experiment](VISUAL_MEMORY.md).
