@@ -189,7 +189,7 @@ class SetupRegressions(unittest.TestCase):
                  contextlib.redirect_stdout(io.StringIO()):
                 self.assertEqual(fetch_voice_models.main(), 0)
             self.assertEqual([call.kwargs['local_dir'] for call in download.call_args_list],
-                             [destination / 'chatterbox-nano', destination / 'cohere-transcribe-2.0', destination / 'faster-whisper-large-v3-turbo'])
+                             [destination / 'chatterbox-nano', destination / 'faster-whisper-large-v3-turbo'])
 
     def test_selected_provider_is_visible_and_retains_fallbacks_and_tuning(self):
         with tempfile.TemporaryDirectory() as temporary:

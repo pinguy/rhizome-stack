@@ -27,8 +27,8 @@ Measured on the author's HP Z440 (Xeon E5-2673 v4, 64 GiB ECC RAM, RTX 3060
 
 - **Voice without using either GPU:** Open WebUI selects Scylla’s Band TTS
   (LiteRT/XNNPACK, `ink` British-English voice) on CPU. Chatterbox-Nano remains
-  the bridge’s engine-less default and the packaged voice option. Cohere Transcribe
-  2.0 handles speech-to-text on CPU; Whisper remains available. See the [speech setup and evidence](docs/STACK_UPDATE_2026-12-10.md#open-webui-speech-scyllas-band-on-cpu).
+  the bridge’s engine-less default and the packaged voice option. Telegram TinyASR
+  handles speech-to-text on CPU; Whisper remains available. See the [speech setup and evidence](docs/STACK_UPDATE_2026-12-10.md#open-webui-speech-scyllas-band-on-cpu).
 - **Gyro-S:** 40.4 token/s median on the RTX 3060 alone. Adding the GTX 1660
   reduced it to 35.4 token/s, so that apparently clever placement was rejected.
 - **Gyro-Coder-L:** 20–23 token/s with the RTX 3060 as the main cache and the
@@ -57,7 +57,7 @@ boundary are in [Reference-machine results](docs/REFERENCE_MACHINE_RESULTS.md).
 | Skills | Seven core reliability skills; fifteen bundled skills available on demand | Optional |
 | GLiNER + Ornith workforce | Optional routing advice and a bounded, text-only local worker under Rhizome | Optional; configured separately |
 | Semantic memory | Import your own documents, chat exports and RhizomeML data; hybrid retrieval | Optional |
-| Voice | Chatterbox-Nano TTS, Cohere Transcribe 2.0 STT and local Voice Lab | Optional |
+| Voice | Chatterbox-Nano TTS, TinyASR STT and local Voice Lab | Optional |
 | Code interpreter | Podman-backed Jupyter environment | Optional |
 | CPU MiniLM retrieval | Revision-pinned semantic support for bounded workforce jobs | Optional |
 | Qwen Image Desk | Local image generation/editing from its desk or directly inside an Open WebUI chat | Optional |
@@ -218,16 +218,21 @@ entered on the target machine. Memory, chats, credentials, voice references,
 browser profiles, model weights and host tuning records are never seeded from
 the reference machine.
 
-### Cohere dictation (optional Linux desktop)
+### TinyASR dictation (optional Linux desktop)
 
-Install the voice profile with `./install-linux.sh --with-voice --download-models`.
-Cohere runs locally on CPU in its own Python environment. Model weights are
-downloaded at setup, not on transcription requests. New bridge configurations
-select Cohere. For an existing installation, rerun the voice install, set
-`STT_BACKEND=cohere-transcribe-2.0` in `~/.config/rhizome-stack/stack.env`,
-and restart `openwebui-audio-bridge.service` with `systemctl --user restart`.
-The bridge advertises its active model at `/v1/models`. Set `STT_BACKEND=whisper`
-and restart to switch the bridge back.
+With a current stable Rust toolchain (Cargo on PATH or in `~/.cargo/bin`),
+install the voice profile with `./install-linux.sh --with-voice --download-models`.
+[Telegram TinyASR](https://huggingface.co/TelegramMessenger/TinyASR) runs
+locally on CPU. The installer builds the pinned runtime and fetches the INT4
+English/Russian/Ukrainian pack and its VAD and paragraph models; inference
+does not fetch anything. English is the default. Set `TINYASR_LANGUAGE=ru`
+or `uk` for the other languages in this pack. Language selection is explicit,
+not automatic.
+
+For an existing installation, rerun the voice install and restart
+`openwebui-audio-bridge.service`. An old `STT_BACKEND=cohere-transcribe-2.0`
+setting resolves to TinyASR; `STT_BACKEND=whisper` still selects Whisper.
+The bridge advertises its active model at `/v1/models`.
 
 In KDE System Settings → Shortcuts, add these commands (use the full path
 under your installation root in place of `~`):
@@ -240,7 +245,8 @@ under your installation root in place of `~`):
 Press Pause once to record and again to type into the focused field. This needs
 PipeWire (`pw-record`), FFmpeg, curl and a working typing tool such as ydotool,
 wtype or xdotool. Existing desktop bindings are not overwritten. Dictation checks
-that the bridge actually used Cohere and otherwise runs the same model locally.
+that the bridge actually used TinyASR and otherwise runs the same model locally.
+The old shortcut filename is retained so existing bindings and saved text carry over.
 Scroll Lock retypes the last successful transcript without recording.
 For files, `components/transcribe.sh AUDIO` writes `components/transcript.txt`;
 export `STT_BACKEND=whisper` to run that command with the legacy decoder.

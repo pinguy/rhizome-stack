@@ -11,7 +11,7 @@
       "openwebui-audio-bridge",
       "chatterbox-nano",
       "chatterbox-voice-lab",
-      "cohere-transcribe-2.0",
+      "tinyasr",
       "faster-whisper"
     ],
     "jupyter": [

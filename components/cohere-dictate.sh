@@ -3,7 +3,7 @@ set -euo pipefail
 
 # Toggle dictation for focused text input.
 # 1st trigger: start mic recording
-# 2nd trigger: stop -> Cohere -> type into focused input
+# 2nd trigger: stop -> TinyASR -> type into focused input
 # --repeat-last: type the most recent successful transcript again
 #
 # Bound to Pause/Break as a KDE global shortcut; repeat is bound to Scroll Lock.
@@ -20,7 +20,6 @@ PERSISTENT_STATE_DIR="${XDG_STATE_HOME:-$HOME/.local/state}/rhizome-cohere-dicta
 LAST_TRANSCRIPT_TXT="$PERSISTENT_STATE_DIR/last-transcript.txt"
 
 SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
-WORKSPACE_DIR="$(cd -- "$SCRIPT_DIR/.." && pwd)"
 TTS_DIR="$SCRIPT_DIR"
 BRIDGE_URL="${OPENCLAW_STT_BRIDGE_URL:-http://127.0.0.1:8010/v1/audio/transcriptions}"
 BRIDGE_API_KEY="${OPENCLAW_STT_BRIDGE_API_KEY:-${BRIDGE_API_KEY:-local-dev-key}}"
@@ -200,7 +199,7 @@ stop_and_transcribe() {
     return 0
   fi
 
-  notify "Processing…" "Cohere Transcribe 2.0 • CPU"
+  notify "Processing…" "TinyASR • CPU"
   # Record both PID and kernel start time. A long transcript can legitimately
   # spend several minutes in transcription or synthetic typing; age alone does
   # not make this lock stale. The start time also guards against PID reuse.
@@ -215,21 +214,21 @@ stop_and_transcribe() {
     local bridge_json="$STATE_DIR/bridge-response.json"
     if curl -fsS --connect-timeout 3 --max-time 120 \
          -H "Authorization: Bearer $BRIDGE_API_KEY" \
-         -F "model=cohere-transcribe-2.0" \
+         -F "model=tinyasr" \
          -F "file=@$RAW_WAV;type=audio/wav" \
          "$BRIDGE_URL" >"$bridge_json" 2>"$LOGFILE" &&
        text="$(python3 -c 'import json, sys
 payload = json.load(sys.stdin)
-if payload.get("backend") != "cohere-transcribe-2.0" or not isinstance(payload.get("text"), str):
+if payload.get("backend") != "tinyasr" or not isinstance(payload.get("text"), str):
     sys.exit(1)
 print(payload["text"])' < "$bridge_json")"; then
-      log "stt_backend=bridge:cohere-transcribe-2.0"
+      log "stt_backend=bridge:tinyasr"
     else
-      log "stt_backend=one_shot:cohere-transcribe-2.0"
-      local output="$STATE_DIR/cohere-transcript.txt"
-      if ! "${COHERE_PYTHON:-$WORKSPACE_DIR/venvs/cohere/bin/python}" "$TTS_DIR/transcribe_cohere.py" \
+      log "stt_backend=one_shot:tinyasr"
+      local output="$STATE_DIR/tinyasr-transcript.txt"
+      if ! python3 "$TTS_DIR/transcribe_tinyasr.py" \
            "$RAW_WAV" "$output" >"$LOGFILE" 2>&1; then
-        notify "Transcription failed" "Cohere could not process this recording"
+        notify "Transcription failed" "TinyASR could not process this recording"
         exit 1
       fi
       text="$(<"$output")"

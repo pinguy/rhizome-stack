@@ -41,7 +41,7 @@ class AudioBridgeTests(unittest.TestCase):
 
     def upload(self, filename, endpoint="/v1/audio/transcriptions", headers=None):
         return self.client.post(endpoint, headers=self.headers if headers is None else headers,
-                                data={"file": (io.BytesIO(b"test audio"), filename)})
+                                data={"file": (io.BytesIO(b"test audio"), filename), "prompt": "synthetic prompt"})
 
     def test_untrusted_filenames_stay_in_private_temporary_directory(self):
         outside = self.upload_root / "outside.wav"
@@ -50,7 +50,8 @@ class AudioBridgeTests(unittest.TestCase):
             with self.subTest(filename=filename):
                 observed = []
 
-                def decode(path):
+                def decode(path, context):
+                    self.assertEqual(context, "synthetic prompt")
                     observed.append(path)
                     self.assertNotEqual(path.parent, self.upload_root)
                     self.assertTrue(path.resolve().is_relative_to(self.upload_root))
@@ -67,7 +68,7 @@ class AudioBridgeTests(unittest.TestCase):
     def test_failed_transcription_cleans_up_upload(self):
         observed = []
 
-        def fail(path):
+        def fail(path, context):
             observed.append(path)
             raise RuntimeError("decoder unavailable")
 

@@ -139,7 +139,7 @@ picker, rerun welcome with that provider/model and check a real chat afterwards.
 
 The audio bridge honours `AUDIO_BRIDGE_PORT`. If changing it, also update both
 Open WebUI audio base URLs; set `CHATTERBOX_BASE` when moving the TTS backend.
-Whisper startup and decoding have separate timeouts, configurable through
+STT worker startup and decoding have separate timeouts, configurable through
 `WHISPER_STARTUP_TIMEOUT_SECONDS` (120 by default) and
 `WHISPER_DECODE_TIMEOUT_SECONDS` (300). A timeout reaps the local worker so the
 next request can start fresh. Worker stderr goes to service logs. Idle unload

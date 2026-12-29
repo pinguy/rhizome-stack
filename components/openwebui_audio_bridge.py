@@ -37,11 +37,14 @@ WHISPER_MODEL = os.environ.get(
     'WHISPER_MODEL',
     str(Path.home() / ".local/share/rhizome-stack/models/faster-whisper-large-v3-turbo"),
 )
-STT_BACKEND = os.environ.get('STT_BACKEND', 'whisper')
+STT_BACKEND = os.environ.get('STT_BACKEND', 'tinyasr')
+# Older installed stack.env files are intentionally preserved by the installer.
 if STT_BACKEND == 'cohere-transcribe-2.0':
-    STT_MODEL = os.environ.get('COHERE_MODEL', str(TTS_SST_DIR.parent / 'models/cohere-transcribe-2.0'))
-    STT_COMMAND = [os.environ.get('COHERE_PYTHON', str(TTS_SST_DIR.parent / 'venvs/cohere/bin/python')),
-                   str(TTS_SST_DIR / 'transcribe_cohere.py'), '--worker']
+    STT_BACKEND = 'tinyasr'
+if STT_BACKEND == 'tinyasr':
+    tinyasr_root = Path(os.environ.get('TINYASR_ROOT', TTS_SST_DIR.parent / 'models/tinyasr'))
+    STT_MODEL = os.environ.get('TINYASR_MODEL', str(tinyasr_root / 'en-ru-uk.tzf'))
+    STT_COMMAND = [sys.executable, str(TTS_SST_DIR / 'transcribe_tinyasr.py'), '--worker']
 elif STT_BACKEND == 'whisper':
     STT_MODEL = WHISPER_MODEL
     STT_COMMAND = [WHISPER_PYTHON, str(TTS_SST_DIR / 'whisper_worker.py')]
@@ -250,6 +253,8 @@ def get_whisper_worker() -> subprocess.Popen[str]:
         stop_whisper_worker(_whisper_worker)
         _whisper_worker = None
     env = os.environ.copy()
+    if STT_BACKEND == 'tinyasr':
+        env['TINYASR_ROOT'] = str(tinyasr_root)
     env['WHISPER_MODEL'] = WHISPER_MODEL
     env.setdefault('WHISPER_COMPUTE_TYPE', 'int8')
     env.setdefault('WHISPER_CPU_THREADS', '16')
@@ -310,13 +315,13 @@ def schedule_whisper_unload() -> None:
         _whisper_unload_timer.start()
 
 
-def transcribe_whisper_audio(audio_path: Path) -> str:
+def transcribe_whisper_audio(audio_path: Path, context: str = '') -> str:
     global _whisper_worker
     worker = get_whisper_worker()
     try:
         if worker.stdin is None or worker.stdout is None:
             raise RuntimeError('STT worker pipes unavailable')
-        worker.stdin.write(json.dumps({'audio_path': str(audio_path)}) + '\n')
+        worker.stdin.write(json.dumps({'audio_path': str(audio_path), 'context': context}) + '\n')
         worker.stdin.flush()
         response = whisper_reply(worker, WHISPER_DECODE_TIMEOUT_SECONDS)
         if 'error' in response:
@@ -483,7 +488,7 @@ def stt_transcribe():
         try:
             with _whisper_decode_lock:
                 cancel_whisper_unload()
-                text = transcribe_whisper_audio(src)
+                text = transcribe_whisper_audio(src, request.form.get('prompt', ''))
                 schedule_whisper_unload()
         except Exception as e:
             return jsonify({'error': f'{STT_BACKEND} transcription failed: {e}'}), 500

@@ -52,6 +52,7 @@ profile. It can re-run the installed installer for these choices. Voice weights
 remain a separate download:
 
 ```bash
+# Voice builds TinyASR; a current stable Rust toolchain is required.
 ./install-linux.sh --with-voice --download-models
 ```
 

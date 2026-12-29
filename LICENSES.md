@@ -11,7 +11,8 @@ authorship over OpenClaw, Open WebUI or the other projects it connects.
 | `patches/openclaw/` and OpenClaw-derived integration behaviour | MIT | https://github.com/openclaw/openclaw |
 | `patches/open-webui/` and Open WebUI-derived modifications | Open WebUI multi-licence terms | https://github.com/open-webui/open-webui |
 | Chatterbox integration and upstream source installed at runtime | MIT | https://github.com/resemble-ai/chatterbox |
-| Cohere Transcribe 2.0 (optional download; weights not bundled) | Apache-2.0 | https://huggingface.co/CohereLabs/cohere-transcribe-2.0 |
+| TinyASR runtime and quantised models (optional; not bundled) | Apache-2.0 | https://github.com/dkaraush/tinyasr and https://huggingface.co/TelegramMessenger/TinyASR |
+| Silero VAD (downloaded for TinyASR) | MIT | https://github.com/snakers4/silero-vad |
 | faster-whisper installed dependencies | MIT | https://github.com/SYSTRAN/faster-whisper |
 | Ollama integration | MIT | https://github.com/ollama/ollama |
 | Twelve unmodified upstream skill directories under `components/skills/` | Apache-2.0 (`third_party/skills-LICENSE`) | https://github.com/pinguy/Skills |

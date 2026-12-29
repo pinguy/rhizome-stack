@@ -5,10 +5,10 @@ if [[ $# != 1 ]]; then
   exit 1
 fi
 components=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
-case "${STT_BACKEND:-cohere-transcribe-2.0}" in
-  cohere-transcribe-2.0)
-    python=${COHERE_PYTHON:-$components/../venvs/cohere/bin/python}
-    script=transcribe_cohere.py ;;
+case "${STT_BACKEND:-tinyasr}" in
+  tinyasr|cohere-transcribe-2.0)
+    python=python3
+    script=transcribe_tinyasr.py ;;
   whisper)
     python=${WHISPER_PYTHON:-$components/../venvs/voice/bin/python}
     script=transcribe_faster_whisper.py ;;
