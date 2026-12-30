@@ -29,29 +29,14 @@ def _enforce_local_browser_boundary():
 
 CHATTERBOX_BASE = os.environ.get('CHATTERBOX_BASE', 'http://127.0.0.1:8020')
 TTS_SST_DIR = Path(os.environ.get("VOICE_COMPONENT_DIR", str(Path.home() / ".local/share/rhizome-stack/components")))
-WHISPER_PYTHON = os.environ.get(
-    'WHISPER_PYTHON',
-    str(Path.home() / ".local/share/rhizome-stack/venvs/voice/bin/python"),
-)
-WHISPER_MODEL = os.environ.get(
-    'WHISPER_MODEL',
-    str(Path.home() / ".local/share/rhizome-stack/models/faster-whisper-large-v3-turbo"),
-)
-STT_BACKEND = os.environ.get('STT_BACKEND', 'tinyasr')
-# Older installed stack.env files are intentionally preserved by the installer.
-if STT_BACKEND == 'cohere-transcribe-2.0':
-    STT_BACKEND = 'tinyasr'
-if STT_BACKEND == 'tinyasr':
-    tinyasr_root = Path(os.environ.get('TINYASR_ROOT', TTS_SST_DIR.parent / 'models/tinyasr'))
-    STT_MODEL = os.environ.get('TINYASR_MODEL', str(tinyasr_root / 'en-ru-uk.tzf'))
-    STT_COMMAND = [sys.executable, str(TTS_SST_DIR / 'transcribe_tinyasr.py'), '--worker']
-elif STT_BACKEND == 'whisper':
-    STT_MODEL = WHISPER_MODEL
-    STT_COMMAND = [WHISPER_PYTHON, str(TTS_SST_DIR / 'whisper_worker.py')]
-else:
-    raise ValueError(f'unknown STT_BACKEND: {STT_BACKEND}')
-TRANSCRIBE_SH = os.environ.get('TRANSCRIBE_SH', str(TTS_SST_DIR / 'transcribe.sh'))
-TRANSCRIPT_TXT = os.environ.get('TRANSCRIPT_TXT', str(TTS_SST_DIR / 'transcript.txt'))
+# Keep preserved stack.env files working without retaining a legacy decoder.
+STT_BACKEND = 'tinyasr'
+configured_backend = os.environ.get('STT_BACKEND', STT_BACKEND)
+if configured_backend not in ('tinyasr', 'cohere-transcribe-2.0', 'whisper'):
+    raise ValueError(f'unknown STT_BACKEND: {configured_backend}')
+tinyasr_root = Path(os.environ.get('TINYASR_ROOT', TTS_SST_DIR.parent / 'models/tinyasr'))
+STT_MODEL = os.environ.get('TINYASR_MODEL', str(tinyasr_root / 'en-ru-uk.tzf'))
+STT_COMMAND = [sys.executable, str(TTS_SST_DIR / 'transcribe_tinyasr.py'), '--worker']
 BRIDGE_API_KEY = os.environ.get('BRIDGE_API_KEY', 'local-dev-key')
 CHATTERBOX_SERVICE = os.environ.get('CHATTERBOX_SERVICE', 'chatterbox-nano.service')
 # Optional GPU twin of the Chatterbox backend. It is a *separate* service on its
@@ -63,9 +48,9 @@ CHATTERBOX_GPU_BASE = os.environ.get('CHATTERBOX_GPU_BASE', 'http://127.0.0.1:80
 CHATTERBOX_GPU_SERVICE = os.environ.get('CHATTERBOX_GPU_SERVICE', 'chatterbox-nano-gpu.service')
 STARTUP_WAIT_SECONDS = float(os.environ.get('CHATTERBOX_STARTUP_WAIT_SECONDS', '45'))
 HEALTH_POLL_INTERVAL = float(os.environ.get('CHATTERBOX_HEALTH_POLL_INTERVAL', '0.4'))
-WHISPER_MODEL_IDLE_SECONDS = float(os.environ.get('WHISPER_MODEL_IDLE_SECONDS', '300'))
-WHISPER_STARTUP_TIMEOUT_SECONDS = float(os.environ.get('WHISPER_STARTUP_TIMEOUT_SECONDS', '120'))
-WHISPER_DECODE_TIMEOUT_SECONDS = float(os.environ.get('WHISPER_DECODE_TIMEOUT_SECONDS', '300'))
+STT_MODEL_IDLE_SECONDS = float(os.environ.get('STT_MODEL_IDLE_SECONDS', os.environ.get('WHISPER_MODEL_IDLE_SECONDS', '300')))
+STT_STARTUP_TIMEOUT_SECONDS = float(os.environ.get('STT_STARTUP_TIMEOUT_SECONDS', os.environ.get('WHISPER_STARTUP_TIMEOUT_SECONDS', '120')))
+STT_DECODE_TIMEOUT_SECONDS = float(os.environ.get('STT_DECODE_TIMEOUT_SECONDS', os.environ.get('WHISPER_DECODE_TIMEOUT_SECONDS', '300')))
 # Chatterbox stays warm between utterances and unloads itself after its own
 # idle window (CHATTERBOX_IDLE_SECONDS in chatterbox-nano.service). The bridge
 # only starts it; it never tears it down, because Voice Lab shares the service.
@@ -77,11 +62,11 @@ CHATTERBOX_CHUNK_CHARS = int(os.environ.get('CHATTERBOX_CHUNK_CHARS', '500'))
 _chatterbox_start_lock = Lock()
 _tts_epoch_lock = Lock()
 _tts_cancel_epoch = 0
-_whisper_worker_lock = Lock()
-_whisper_decode_lock = Lock()
-_whisper_worker: subprocess.Popen[str] | None = None
-_whisper_unload_timer: Timer | None = None
-_whisper_idle_epoch = 0
+_stt_worker_lock = Lock()
+_stt_decode_lock = Lock()
+_stt_worker: subprocess.Popen[str] | None = None
+_stt_unload_timer: Timer | None = None
+_stt_idle_epoch = 0
 
 
 def split_tts_text(text: str, limit: int = CHATTERBOX_CHUNK_CHARS) -> list[str]:
@@ -201,7 +186,7 @@ def ensure_chatterbox_running(base: str = CHATTERBOX_BASE, service: str = CHATTE
         return wait_for_chatterbox(base, timeout_s=STARTUP_WAIT_SECONDS)
 
 
-def stop_whisper_worker(worker: subprocess.Popen[str]) -> None:
+def stop_stt_worker(worker: subprocess.Popen[str]) -> None:
     """Reap only our worker and close its pipes, including after failed startup."""
     try:
         if worker.poll() is None:
@@ -217,7 +202,7 @@ def stop_whisper_worker(worker: subprocess.Popen[str]) -> None:
                 stream.close()
 
 
-def whisper_reply(worker: subprocess.Popen[str], timeout_s: float) -> dict:
+def stt_reply(worker: subprocess.Popen[str], timeout_s: float) -> dict:
     """Read one bounded JSON line without hanging on EOF or a partial line."""
     if worker.stdout is None:
         raise RuntimeError('STT worker output unavailable')
@@ -245,19 +230,15 @@ def whisper_reply(worker: subprocess.Popen[str], timeout_s: float) -> dict:
                 return value
 
 
-def get_whisper_worker() -> subprocess.Popen[str]:
-    global _whisper_worker
-    if _whisper_worker is not None and _whisper_worker.poll() is None:
-        return _whisper_worker
-    if _whisper_worker is not None:
-        stop_whisper_worker(_whisper_worker)
-        _whisper_worker = None
+def get_stt_worker() -> subprocess.Popen[str]:
+    global _stt_worker
+    if _stt_worker is not None and _stt_worker.poll() is None:
+        return _stt_worker
+    if _stt_worker is not None:
+        stop_stt_worker(_stt_worker)
+        _stt_worker = None
     env = os.environ.copy()
-    if STT_BACKEND == 'tinyasr':
-        env['TINYASR_ROOT'] = str(tinyasr_root)
-    env['WHISPER_MODEL'] = WHISPER_MODEL
-    env.setdefault('WHISPER_COMPUTE_TYPE', 'int8')
-    env.setdefault('WHISPER_CPU_THREADS', '16')
+    env['TINYASR_ROOT'] = str(tinyasr_root)
     worker = subprocess.Popen(
         STT_COMMAND,
         stdin=subprocess.PIPE,
@@ -270,60 +251,60 @@ def get_whisper_worker() -> subprocess.Popen[str]:
         env=env,
     )
     try:
-        if not whisper_reply(worker, WHISPER_STARTUP_TIMEOUT_SECONDS).get('ready'):
+        if not stt_reply(worker, STT_STARTUP_TIMEOUT_SECONDS).get('ready'):
             raise RuntimeError('STT worker failed to become ready; check service logs')
     except Exception:
-        stop_whisper_worker(worker)
+        stop_stt_worker(worker)
         raise
-    _whisper_worker = worker
+    _stt_worker = worker
     return worker
 
 
-def unload_whisper_model_if_idle(epoch: int | None = None) -> None:
-    global _whisper_worker, _whisper_unload_timer
+def unload_stt_model_if_idle(epoch: int | None = None) -> None:
+    global _stt_worker, _stt_unload_timer
     # Use the same lock order as decoding. A stale timer may already be waiting
     # when a new request cancels it, so check its epoch after acquiring the lock.
-    with _whisper_decode_lock, _whisper_worker_lock:
-        if epoch is not None and epoch != _whisper_idle_epoch:
+    with _stt_decode_lock, _stt_worker_lock:
+        if epoch is not None and epoch != _stt_idle_epoch:
             return
-        worker, _whisper_worker = _whisper_worker, None
-        _whisper_unload_timer = None
+        worker, _stt_worker = _stt_worker, None
+        _stt_unload_timer = None
         if worker is not None:
-            stop_whisper_worker(worker)
+            stop_stt_worker(worker)
 
 
-def cancel_whisper_unload() -> None:
-    global _whisper_unload_timer, _whisper_idle_epoch
-    with _whisper_worker_lock:
-        _whisper_idle_epoch += 1
-        if _whisper_unload_timer is not None:
-            _whisper_unload_timer.cancel()
-            _whisper_unload_timer = None
+def cancel_stt_unload() -> None:
+    global _stt_unload_timer, _stt_idle_epoch
+    with _stt_worker_lock:
+        _stt_idle_epoch += 1
+        if _stt_unload_timer is not None:
+            _stt_unload_timer.cancel()
+            _stt_unload_timer = None
 
 
-def schedule_whisper_unload() -> None:
-    global _whisper_unload_timer, _whisper_idle_epoch
-    if WHISPER_MODEL_IDLE_SECONDS <= 0:
+def schedule_stt_unload() -> None:
+    global _stt_unload_timer, _stt_idle_epoch
+    if STT_MODEL_IDLE_SECONDS <= 0:
         return
-    with _whisper_worker_lock:
-        _whisper_idle_epoch += 1
-        if _whisper_unload_timer is not None:
-            _whisper_unload_timer.cancel()
-        _whisper_unload_timer = Timer(WHISPER_MODEL_IDLE_SECONDS, unload_whisper_model_if_idle,
-                                     args=(_whisper_idle_epoch,))
-        _whisper_unload_timer.daemon = True
-        _whisper_unload_timer.start()
+    with _stt_worker_lock:
+        _stt_idle_epoch += 1
+        if _stt_unload_timer is not None:
+            _stt_unload_timer.cancel()
+        _stt_unload_timer = Timer(STT_MODEL_IDLE_SECONDS, unload_stt_model_if_idle,
+                                     args=(_stt_idle_epoch,))
+        _stt_unload_timer.daemon = True
+        _stt_unload_timer.start()
 
 
-def transcribe_whisper_audio(audio_path: Path, context: str = '') -> str:
-    global _whisper_worker
-    worker = get_whisper_worker()
+def transcribe_stt_audio(audio_path: Path, context: str = '') -> str:
+    global _stt_worker
+    worker = get_stt_worker()
     try:
         if worker.stdin is None or worker.stdout is None:
             raise RuntimeError('STT worker pipes unavailable')
         worker.stdin.write(json.dumps({'audio_path': str(audio_path), 'context': context}) + '\n')
         worker.stdin.flush()
-        response = whisper_reply(worker, WHISPER_DECODE_TIMEOUT_SECONDS)
+        response = stt_reply(worker, STT_DECODE_TIMEOUT_SECONDS)
         if 'error' in response:
             raise RuntimeError(response['error'])
         text = response.get('text')
@@ -331,8 +312,8 @@ def transcribe_whisper_audio(audio_path: Path, context: str = '') -> str:
             raise RuntimeError('STT worker reply must contain text')
         return text.strip()
     except Exception:
-        _whisper_worker = None
-        stop_whisper_worker(worker)
+        _stt_worker = None
+        stop_stt_worker(worker)
         raise
 
 
@@ -361,10 +342,8 @@ def health():
             'chatterbox_idle_unload_seconds': chatterbox_idle_limit,
             'default_stt_backend': STT_BACKEND,
             'stt_model': STT_MODEL,
-            'whisper_model': WHISPER_MODEL if STT_BACKEND == 'whisper' else None,
-            'stt_model_loaded': _whisper_worker is not None and _whisper_worker.poll() is None,
-            'whisper_model_loaded': STT_BACKEND == 'whisper' and _whisper_worker is not None and _whisper_worker.poll() is None,
-            'whisper_model_idle_unload_seconds': WHISPER_MODEL_IDLE_SECONDS,
+            'stt_model_idle_unload_seconds': STT_MODEL_IDLE_SECONDS,
+            'stt_model_loaded': _stt_worker is not None and _stt_worker.poll() is None,
         }
     )
 
@@ -474,10 +453,10 @@ def stt_transcribe():
     if not f:
         return jsonify({'error': "multipart field 'file' is required"}), 400
 
-    if not whisper_configured():
+    if not stt_configured():
         return jsonify({'error': 'STT interpreter or worker is missing; install the voice profile'}), 500
 
-    with tempfile.TemporaryDirectory(prefix='whisper_stt_') as td:
+    with tempfile.TemporaryDirectory(prefix='stt_stt_') as td:
         td = Path(td)
         # Client filenames may be absolute paths or contain parent traversal.
         # The decoder probes the content, so it does not need the original name.
@@ -486,10 +465,10 @@ def stt_transcribe():
 
         started = time.monotonic()
         try:
-            with _whisper_decode_lock:
-                cancel_whisper_unload()
-                text = transcribe_whisper_audio(src, request.form.get('prompt', ''))
-                schedule_whisper_unload()
+            with _stt_decode_lock:
+                cancel_stt_unload()
+                text = transcribe_stt_audio(src, request.form.get('prompt', ''))
+                schedule_stt_unload()
         except Exception as e:
             return jsonify({'error': f'{STT_BACKEND} transcription failed: {e}'}), 500
 
@@ -497,12 +476,11 @@ def stt_transcribe():
         'text': text,
         'backend': STT_BACKEND,
         'duration_seconds': round(time.monotonic() - started, 3),
-        'stt_model_loaded': _whisper_worker is not None and _whisper_worker.poll() is None,
-        'whisper_model_loaded': STT_BACKEND == 'whisper' and _whisper_worker is not None and _whisper_worker.poll() is None,
+        'stt_model_loaded': _stt_worker is not None and _stt_worker.poll() is None,
     })
 
 
-def whisper_configured() -> bool:
+def stt_configured() -> bool:
     return all(Path(item).is_file() for item in STT_COMMAND[:2])
 
 

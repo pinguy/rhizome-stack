@@ -14,11 +14,7 @@ def main() -> int:
     from huggingface_hub import snapshot_download
     root = args.model_root.expanduser()
     root.mkdir(parents=True, exist_ok=True)
-    for repository, directory in (
-        ('ResembleAI/chatterbox-nano', 'chatterbox-nano'),
-        ('Systran/faster-whisper-large-v3-turbo', 'faster-whisper-large-v3-turbo'),
-    ):
-        snapshot_download(repo_id=repository, local_dir=root / directory)
+    snapshot_download(repo_id='ResembleAI/chatterbox-nano', local_dir=root / 'chatterbox-nano')
     print(f'voice models ready under {root}')
     return 0
 

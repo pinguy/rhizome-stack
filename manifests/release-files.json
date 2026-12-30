@@ -161,8 +161,6 @@
     "components/cohere-dictate.sh",
     "components/transcribe_tinyasr.py",
     "components/transcribe.sh",
-    "components/transcribe_faster_whisper.py",
-    "components/whisper_worker.py",
     "components/workforce_gliner.py",
     "components/workforce_gliner_server.py",
     "components/workforce_retrieval_server.py",

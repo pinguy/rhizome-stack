@@ -188,8 +188,8 @@ class SetupRegressions(unittest.TestCase):
                  patch.object(sys, 'argv', ['fetch-voice', '--model-root', str(destination)]), \
                  contextlib.redirect_stdout(io.StringIO()):
                 self.assertEqual(fetch_voice_models.main(), 0)
-            self.assertEqual([call.kwargs['local_dir'] for call in download.call_args_list],
-                             [destination / 'chatterbox-nano', destination / 'faster-whisper-large-v3-turbo'])
+            download.assert_called_once_with(
+                repo_id='ResembleAI/chatterbox-nano', local_dir=destination / 'chatterbox-nano')
 
     def test_selected_provider_is_visible_and_retains_fallbacks_and_tuning(self):
         with tempfile.TemporaryDirectory() as temporary:

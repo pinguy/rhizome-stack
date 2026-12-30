@@ -16,7 +16,7 @@
       "bytes": 136
     },
     "AGENTS.md": {
-      "sha256": "563624aa0def8364b1e7aa4aa133e9ba579de6e6f71c326baae7ca0e7d4f48d3",
+      "sha256": "bb4b7ea3faa8b1c3d3847458220ddaa75dece04b73f8702ab95c5f0b562d595f",
       "bytes": 10139
     },
     "CHANGELOG.md": {
@@ -36,12 +36,12 @@
       "bytes": 1309
     },
     "LICENSES.md": {
-      "sha256": "3c37864707add5b481fe224d00ab76b550a8c09e3511894697890883cea86184",
-      "bytes": 5442
+      "sha256": "bc54877bf309628936490518c2b4753b1b4db36d5e344083fb6a702a2243d60b",
+      "bytes": 5350
     },
     "README.md": {
-      "sha256": "49e235528ba3af80e75cabc837daf8674c9c11a081c4b5f4dac7d092fefbba39",
-      "bytes": 17765
+      "sha256": "f16a43f44da970b9a3c565e2838e4863c3aaead5ffb3adae6f2534d01c6feb52",
+      "bytes": 17901
     },
     "SECURITY.md": {
       "sha256": "a96d79fa9316cc2afb1e2f0914e37277c0296348777084d7fefa99184ac94c93",
@@ -484,8 +484,8 @@
       "bytes": 106625
     },
     "components/openwebui_audio_bridge.py": {
-      "sha256": "d1441c9bf0255f86451eb1c04c199e7774c50131e3025ccade1ff2f7269e5fb5",
-      "bytes": 20313
+      "sha256": "0d2c2c9a8adc420004238464da9cbaf3f714a7dfb816becfc8d121eb1524ca47",
+      "bytes": 19047
     },
     "components/openwebui_jupyter_idle_guard.sh": {
       "sha256": "dadb4fe1934d9b3ad837947cba4d09352cbc890c08ce4769865d21b31d251db7",
@@ -516,8 +516,8 @@
       "bytes": 269
     },
     "components/requirements-voice.txt": {
-      "sha256": "4821090fb65cf0365a5824d6802cc6794a8ee4779e66fe95e462c3aa02879434",
-      "bytes": 96
+      "sha256": "545780a1be594961ea0d558ee03a1749872e797c8ab15c0b34c6243baf21c61e",
+      "bytes": 74
     },
     "components/requirements.txt": {
       "sha256": "b12c01d1a52fff90f2a14a9dc3957237c8a7f76c955a3914aa8a794cc5e4b5ff",
@@ -636,20 +636,12 @@
       "bytes": 8669
     },
     "components/transcribe.sh": {
-      "sha256": "29799ce8fd70a4b090cb9aa5be66703903745f7ef310881ac164fb06226a46c5",
-      "bytes": 791
-    },
-    "components/transcribe_faster_whisper.py": {
-      "sha256": "9ad4a6a63f46a40467074439e992ee96759cb9e1433aed6dd7f680f2114040a3",
-      "bytes": 864
+      "sha256": "5c6ad425198ad868af57119e9c431c5d14a2f0234fc4f776a2bba824f0a9dd4a",
+      "bytes": 637
     },
     "components/transcribe_tinyasr.py": {
       "sha256": "effe1688181a1e53c032c909d65a78fb9d735d61d490bfb8a28b05f34393340c",
       "bytes": 5986
-    },
-    "components/whisper_worker.py": {
-      "sha256": "584f4b2053beb3434a8f1682e66d750f9601ba2ea8d0aa506fc582b14e94c100",
-      "bytes": 1439
     },
     "components/workforce_gliner.py": {
       "sha256": "ce5226270c3c8d742a311e266787b024535f2f0da815cc3b857ba6e2f881c75b",
@@ -668,8 +660,8 @@
       "bytes": 1251
     },
     "config/stack.env.example": {
-      "sha256": "e83d0f2af98e46b7589c2b42fd5981648ab3855c5678d9255d7a11901ab4f487",
-      "bytes": 3757
+      "sha256": "073a8dca0979687e423eb7571b94f68709a25ad284331cb2c60741fd41cf714c",
+      "bytes": 3668
     },
     "config/workforce-support-corpus.jsonl": {
       "sha256": "7f6192ba5e5d386840dd76db296ac4f76d12e103a065755ce9eeaa32a1627464",
@@ -732,8 +724,8 @@
       "bytes": 897
     },
     "docs/MAINTENANCE.md": {
-      "sha256": "3bab652afae259bef6bd9f8f51dc61e8c63c4314e8e05211ca80dc50a905e619",
-      "bytes": 8622
+      "sha256": "0d5747c2f89c7e07ed15223797db84d812cdcddd15f6958c63c60245bbd3027e",
+      "bytes": 8994
     },
     "docs/MEMORY.md": {
       "sha256": "62827357586f2481dd3316297d950b95ea90f444701d53eb100950b5a7292d88",
@@ -828,8 +820,8 @@
       "bytes": 163
     },
     "manifests/components.json": {
-      "sha256": "904c346a3de2c80f930544023995040c2acb82c2f6d08783570e4a83a4ac8a18",
-      "bytes": 1546
+      "sha256": "ab6b2b8cbc9687a8a7f6d4f2e963fc3aaf193a2433275958e8ac6110e19bd4a8",
+      "bytes": 1522
     },
     "manifests/creative-models.json": {
       "sha256": "5078ccba21eee561aea6fe1f9449fd9eeaa14d2e9103a67d073e06887a12d2ca",
@@ -840,8 +832,8 @@
       "bytes": 247
     },
     "manifests/release-files.json": {
-      "sha256": "d8318703c21292cb9f768e13ca19b32641936c9c57643329eb9c1c3310a05b24",
-      "bytes": 15264
+      "sha256": "6eba2f2bc6db7eb0bd99426c3a3474f10893a05988e85e958ac287e4247eb9ba",
+      "bytes": 15181
     },
     "manifests/skills.json": {
       "sha256": "5980ae3aae5b9755d73a7e39b1dafd84f9f8784489a21f6143587a9eb9255b6e",
@@ -1020,8 +1012,8 @@
       "bytes": 649
     },
     "systemd/openwebui-audio-bridge.service": {
-      "sha256": "11acb6ba0d480a020f90424b0cc94ffabef1e1c4d6bb7c4dae93a22d8fcab483",
-      "bytes": 514
+      "sha256": "ead0a0badd12b2313ac233c720ebf476b2ad67dc6e2d7437eee4ff6c156456a1",
+      "bytes": 449
     },
     "systemd/openwebui-code-jupyter-idle-guard.service": {
       "sha256": "324002af9fead6bf91d8b268a42706db9c1d131bd8cd07c7b923781081cf7e0e",
@@ -1072,8 +1064,8 @@
       "bytes": 156
     },
     "tests/test_audio_bridge.py": {
-      "sha256": "79c8d17be9a97a51137bed87feb5a15036d5d2385f1dc833266361f95f607bb2",
-      "bytes": 10082
+      "sha256": "097404af74b13c062416ce432075e5b6439a1c8dbdf941f862db9d12f8bee63b",
+      "bytes": 10567
     },
     "tests/test_behaviour.py": {
       "sha256": "b802da539653f4536ac7dd231cc221c6cfb3f864c33665e10bcd32ff53f87952",
@@ -1132,8 +1124,8 @@
       "bytes": 36206
     },
     "tests/test_setup_regressions.py": {
-      "sha256": "aa0f3f679b273877cb0b8c8366ccd2887b97047b7032721252121bde9f568acd",
-      "bytes": 21884
+      "sha256": "11b835b44d0ffca594851aecd9b8d1d9d9812ede122aa7d5e90f2857edb58686",
+      "bytes": 21823
     },
     "tests/test_static.py": {
       "sha256": "95dd2c551b5f54fa6bd91e07ccfdb425d38c4ce1f4965f5830f0111a75ca1b8d",
@@ -1232,8 +1224,8 @@
       "bytes": 988
     },
     "tools/fetch_voice_models.py": {
-      "sha256": "403caa1132c99cc5b720d142767fb6750ee505b136aa00d6bd878d3a51a91ed0",
-      "bytes": 944
+      "sha256": "e26d695f4ff030deea9ba495ae12cdac98141aac1ef418651ad0655c79b8b5c9",
+      "bytes": 781
     },
     "tools/file_utils.py": {
       "sha256": "78a0cf25f52a09ddde71c88e7e2f27b1d41b854c94cc6c12a38583e2705ad48e",
@@ -1272,8 +1264,8 @@
       "bytes": 4271
     },
     "tools/vendor_reference_components.py": {
-      "sha256": "e0ba96679d84db2f19ca70f915da4309dafc87673446aa41576cf190f8521a32",
-      "bytes": 9824
+      "sha256": "fcb2ec122584b7c894cfaf456061bee570e80b74037939cbc06c6b56a8cdb09a",
+      "bytes": 8320
     },
     "tools/verify_release.py": {
       "sha256": "caf89bc178eec8c0cac6e86c592c34ce54c181af4583e34ebb29c302eca89789",

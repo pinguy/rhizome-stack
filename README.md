@@ -29,7 +29,7 @@ Measured on the author's HP Z440 (Xeon E5-2673 v4, 64 GiB ECC RAM, RTX 3060
 - **Voice without using either GPU:** Open WebUI selects Scylla’s Band TTS
   (LiteRT/XNNPACK, `ink` British-English voice) on CPU. Chatterbox-Nano remains
   the bridge’s engine-less default and the packaged voice option. Telegram TinyASR
-  handles speech-to-text on CPU; Whisper remains available. See the [speech setup and evidence](docs/STACK_UPDATE_2026-12-10.md#open-webui-speech-scyllas-band-on-cpu).
+  handles speech-to-text on CPU. See the [speech setup and evidence](docs/STACK_UPDATE_2026-12-10.md#open-webui-speech-scyllas-band-on-cpu).
 - **Gyro-S:** 40.4 token/s median on the RTX 3060 alone. Adding the GTX 1660
   reduced it to 35.4 token/s, so that apparently clever placement was rejected.
 - **Gyro-Coder-L:** 20–23 token/s with the RTX 3060 as the main cache and the
@@ -231,9 +231,12 @@ or `uk` for the other languages in this pack. Language selection is explicit,
 not automatic.
 
 For an existing installation, rerun the voice install and restart
-`openwebui-audio-bridge.service`. An old `STT_BACKEND=cohere-transcribe-2.0`
-setting resolves to TinyASR; `STT_BACKEND=whisper` still selects Whisper.
-The bridge advertises its active model at `/v1/models`.
+`openwebui-audio-bridge.service`. TinyASR is the only STT engine in the stack's
+voice profile. Old `STT_BACKEND=whisper` or `cohere-transcribe-2.0` settings
+resolve to TinyASR without rewriting your configuration or deleting old files.
+The bridge advertises `tinyasr` at `/v1/models`. In Open WebUI, select the
+OpenAI-compatible STT engine pointing to the local bridge rather than the
+upstream built-in recogniser.
 
 In KDE System Settings → Shortcuts, add these commands (use the full path
 under your installation root in place of `~`):
@@ -262,8 +265,8 @@ preserving its executable mode. To roll back, restore that backup while not
 recording. No service restart is needed. The old script can submit multiline
 text accidentally, so avoid multiline dictation or replay after rollback.
 
-For files, `components/transcribe.sh AUDIO` writes `components/transcript.txt`;
-export `STT_BACKEND=whisper` to run that command with the legacy decoder.
+For files, `components/transcribe.sh AUDIO` transcribes with TinyASR and writes
+`components/transcript.txt`.
 
 ## Guides
 

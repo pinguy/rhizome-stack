@@ -2,6 +2,8 @@
 import importlib.util
 import io
 import json
+import os
+import runpy
 import subprocess
 import sys
 import threading
@@ -32,12 +34,9 @@ class AudioBridgeTests(unittest.TestCase):
             bridge.tempfile, "TemporaryDirectory",
             side_effect=lambda **kwargs: temporary_directory(dir=self.upload_root, **kwargs)))
         # Configure only the prerequisite check; no worker or model is started.
-        if hasattr(bridge, "whisper_configured"):
-            self.enterContext(patch.object(bridge, "whisper_configured", return_value=True))
-        else:
-            self.enterContext(patch.object(bridge, "TRANSCRIBE_SH", str(SOURCE)))
-        self.decode = self.enterContext(patch.object(bridge, "transcribe_whisper_audio"))
-        self.unload = self.enterContext(patch.object(bridge, "schedule_whisper_unload"))
+        self.enterContext(patch.object(bridge, "stt_configured", return_value=True))
+        self.decode = self.enterContext(patch.object(bridge, "transcribe_stt_audio"))
+        self.unload = self.enterContext(patch.object(bridge, "schedule_stt_unload"))
 
     def upload(self, filename, endpoint="/v1/audio/transcriptions", headers=None):
         return self.client.post(endpoint, headers=self.headers if headers is None else headers,
@@ -129,79 +128,91 @@ class AudioBridgeTests(unittest.TestCase):
             post.assert_called_once()
 
 
-class WhisperLifecycleTests(unittest.TestCase):
+class SttSelectionTests(unittest.TestCase):
+    def test_existing_backend_settings_cannot_select_a_legacy_worker(self):
+        for backend in ("tinyasr", "whisper", "cohere-transcribe-2.0"):
+            with self.subTest(backend=backend), patch.dict(os.environ, {"STT_BACKEND": backend}):
+                config = runpy.run_path(str(SOURCE))
+                self.assertEqual(config["STT_COMMAND"][1:],
+                                 [str(config["TTS_SST_DIR"] / "transcribe_tinyasr.py"), "--worker"])
+                with config["app"].test_client() as client:
+                    models = client.get("/v1/models").get_json()["data"]
+                    self.assertEqual([model["id"] for model in models], ["tinyasr"])
+
+
+class SttLifecycleTests(unittest.TestCase):
     def setUp(self):
-        self.enterContext(patch.object(bridge, '_whisper_worker', None))
-        self.enterContext(patch.object(bridge, '_whisper_unload_timer', None))
-        self.enterContext(patch.object(bridge, '_whisper_idle_epoch', 0))
-        self.addCleanup(bridge.cancel_whisper_unload)
+        self.enterContext(patch.object(bridge, '_stt_worker', None))
+        self.enterContext(patch.object(bridge, '_stt_unload_timer', None))
+        self.enterContext(patch.object(bridge, '_stt_idle_epoch', 0))
+        self.addCleanup(bridge.cancel_stt_unload)
 
     def worker(self, code):
         worker = subprocess.Popen([sys.executable, '-c', code], stdin=subprocess.PIPE,
                                   stdout=subprocess.PIPE, text=True)
-        self.addCleanup(bridge.stop_whisper_worker, worker)
+        self.addCleanup(bridge.stop_stt_worker, worker)
         return worker
 
     def test_partial_json_reply_times_out_instead_of_hanging(self):
         worker = self.worker("import sys,time; sys.stdout.write('{'); sys.stdout.flush(); time.sleep(30)")
         with self.assertRaises(TimeoutError):
-            bridge.whisper_reply(worker, 0.2)
+            bridge.stt_reply(worker, 0.2)
 
     def test_eof_and_non_object_reply_fail_cleanly(self):
         for code in ("pass", "print('[]')"):
             with self.subTest(code=code):
                 worker = self.worker(code)
                 with self.assertRaises(RuntimeError):
-                    bridge.whisper_reply(worker, 5)
+                    bridge.stt_reply(worker, 5)
 
     def test_failed_decode_reaps_worker_and_allows_fresh_start(self):
         code = "import sys; print('{\"error\":\"decode failed\"}', flush=True); sys.stdin.readline()"
         worker = self.worker(code)
-        bridge._whisper_worker = worker
-        with patch.object(bridge, 'get_whisper_worker', return_value=worker):
+        bridge._stt_worker = worker
+        with patch.object(bridge, 'get_stt_worker', return_value=worker):
             with self.assertRaisesRegex(RuntimeError, 'decode failed'):
-                bridge.transcribe_whisper_audio(Path('synthetic.wav'))
-        self.assertIsNone(bridge._whisper_worker)
+                bridge.transcribe_stt_audio(Path('synthetic.wav'))
+        self.assertIsNone(bridge._stt_worker)
         self.assertIsNotNone(worker.poll())
         self.assertTrue(worker.stdout.closed)
 
     def test_successful_worker_returns_complete_unicode_text(self):
         code = "import sys,json; sys.stdin.readline(); print(json.dumps({'text':'  café  '}), flush=True)"
         worker = self.worker(code)
-        with patch.object(bridge, 'get_whisper_worker', return_value=worker):
-            self.assertEqual(bridge.transcribe_whisper_audio(Path('synthetic.wav')), 'café')
+        with patch.object(bridge, 'get_stt_worker', return_value=worker):
+            self.assertEqual(bridge.transcribe_stt_audio(Path('synthetic.wav')), 'café')
 
     def test_failed_startup_does_not_cache_a_live_worker(self):
         worker = self.worker("import time; print('{\"ready\":false}', flush=True); time.sleep(30)")
         with patch.object(bridge.subprocess, 'Popen', return_value=worker):
             with self.assertRaisesRegex(RuntimeError, 'failed to become ready'):
-                bridge.get_whisper_worker()
-        self.assertIsNone(bridge._whisper_worker)
+                bridge.get_stt_worker()
+        self.assertIsNone(bridge._stt_worker)
         self.assertIsNotNone(worker.poll())
 
     def test_idle_timer_waits_for_decode_and_rejects_stale_epoch(self):
         worker = MagicMock()
-        bridge._whisper_worker = worker
+        bridge._stt_worker = worker
         entered = threading.Event()
         done = threading.Event()
         def expire():
             entered.set()
-            bridge.unload_whisper_model_if_idle(0)
+            bridge.unload_stt_model_if_idle(0)
             done.set()
-        with patch.object(bridge, 'stop_whisper_worker') as stop:
-            with bridge._whisper_decode_lock:
+        with patch.object(bridge, 'stop_stt_worker') as stop:
+            with bridge._stt_decode_lock:
                 thread = threading.Thread(target=expire, daemon=True)
                 thread.start()
                 self.assertTrue(entered.wait(1))
                 self.assertFalse(done.wait(0.05))
-                bridge.cancel_whisper_unload()
+                bridge.cancel_stt_unload()
             thread.join(2)
             self.assertFalse(thread.is_alive())
             stop.assert_not_called()
-            self.assertIs(bridge._whisper_worker, worker)
-            bridge.unload_whisper_model_if_idle(bridge._whisper_idle_epoch)
+            self.assertIs(bridge._stt_worker, worker)
+            bridge.unload_stt_model_if_idle(bridge._stt_idle_epoch)
             stop.assert_called_once_with(worker)
-            self.assertIsNone(bridge._whisper_worker)
+            self.assertIsNone(bridge._stt_worker)
 
 
 if __name__ == "__main__":

@@ -11,8 +11,7 @@
       "openwebui-audio-bridge",
       "chatterbox-nano",
       "chatterbox-voice-lab",
-      "tinyasr",
-      "faster-whisper"
+      "tinyasr"
     ],
     "jupyter": [
       "openwebui-code-jupyter",

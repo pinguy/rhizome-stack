@@ -6,18 +6,13 @@ if [[ $# != 1 ]]; then
 fi
 components=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
 case "${STT_BACKEND:-tinyasr}" in
-  tinyasr|cohere-transcribe-2.0)
-    python=python3
-    script=transcribe_tinyasr.py ;;
-  whisper)
-    python=${WHISPER_PYTHON:-$components/../venvs/voice/bin/python}
-    script=transcribe_faster_whisper.py ;;
+  tinyasr|cohere-transcribe-2.0|whisper) ;;
   *) echo "Unknown STT_BACKEND: $STT_BACKEND" >&2; exit 2 ;;
 esac
 wav=$(mktemp --suffix=.wav)
 trap 'rm -f "$wav"' EXIT
 ffmpeg -loglevel error -y -i "$1" -vn -ar 16000 -ac 1 "$wav"
-"$python" "$components/$script" "$wav" "$components/transcript.txt"
+python3 "$components/transcribe_tinyasr.py" "$wav" "$components/transcript.txt"
 if [[ -x "$components/enforce_audio_retention.sh" ]]; then
   "$components/enforce_audio_retention.sh" >/dev/null 2>&1 || true
 fi

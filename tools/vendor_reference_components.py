@@ -21,8 +21,6 @@ FILES = {
     "scripts/chatterbox_tts_cli.py": "chatterbox_tts_cli.py",
     "TTS_SST/openwebui_audio_bridge.py": "openwebui_audio_bridge.py",
     "TTS_SST/chatterbox_nano_server.py": "chatterbox_nano_server.py",
-    "TTS_SST/transcribe_faster_whisper.py": "transcribe_faster_whisper.py",
-    "TTS_SST/whisper_worker.py": "whisper_worker.py",
     "TTS_SST/transcribe.sh": "transcribe.sh",
     "extensions/memory-rhizome/index.ts": "memory-rhizome/index.ts",
     "extensions/memory-rhizome/rhizome_memory_server.py": "memory-rhizome/rhizome_memory_server.py",
@@ -57,35 +55,10 @@ def transform(relative: str, text: str, home: Path) -> str:
             f"TTS_SST_DIR = Path('{workspace}/TTS_SST')",
             'TTS_SST_DIR = Path(os.environ.get("VOICE_COMPONENT_DIR", str(Path.home() / ".local/share/rhizome-stack/components")))',
         )
-        text = text.replace(
-            f"'{workspace}/.venvs/faster-whisper/bin/python'",
-            'str(Path.home() / ".local/share/rhizome-stack/venvs/voice/bin/python")',
-        )
-        text = text.replace(
-            f"'{home}/.local/share/openclaw/models/faster-whisper-large-v3-turbo'",
-            'str(Path.home() / ".local/share/rhizome-stack/models/faster-whisper-large-v3-turbo")',
-        )
     elif relative.endswith("chatterbox_nano_server.py"):
         text = text.replace(
             f'"{workspace}/TTS_SST/models/chatterbox-nano"',
             'str(Path.home() / ".local/share/rhizome-stack/models/chatterbox-nano")',
-        )
-    elif relative.endswith("transcribe_faster_whisper.py"):
-        text = text.replace("import sys\n", "import os\nimport sys\n")
-        text = text.replace(
-            f'"{home}/.local/share/openclaw/models/faster-whisper-large-v3-turbo"',
-            'os.environ.get("WHISPER_MODEL", str(Path.home() / ".local/share/rhizome-stack/models/faster-whisper-large-v3-turbo"))',
-        )
-    elif relative.endswith("whisper_worker.py"):
-        text = text.replace(
-            f'"{home}/.local/share/openclaw/models/faster-whisper-large-v3-turbo"',
-            'str(Path.home() / ".local/share/rhizome-stack/models/faster-whisper-large-v3-turbo")',
-        )
-        text = text.replace("import sys\n", "import sys\nfrom pathlib import Path\n")
-    elif relative.endswith("transcribe.sh"):
-        text = text.replace(
-            f"{workspace}/.venvs/faster-whisper/bin/python",
-            '${HOME}/.local/share/rhizome-stack/venvs/voice/bin/python',
         )
     elif relative.endswith("query_rhizomeml_archive.py"):
         text = text.replace(

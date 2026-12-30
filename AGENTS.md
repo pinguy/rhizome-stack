@@ -42,7 +42,7 @@ testing. A source checkout rollback does not undo package or database migrations
 | Chat routing and model discovery | `components/openclaw_openwebui_adapter.py`, `components/openclaw_ollama_model_sync.py`, `components/openwebui-tools/` |
 | Import formats, deduplication and index generations | `tools/import_formats.py`, `tools/import_owner_data.py`, `tools/initialise_empty_memory.py`, `docs/MEMORY.md` |
 | Memory retrieval and OpenClaw plugin | `components/query_memory_archive.py`, `components/memory-rhizome/`, `components/sync_openwebui_memory.py` |
-| Speech | `components/openwebui_audio_bridge.py`, `components/chatterbox_nano_server.py`, transcription/Whisper components, `components/requirements-voice.txt` |
+| Speech | `components/openwebui_audio_bridge.py`, `components/chatterbox_nano_server.py`, TinyASR transcription components, `components/requirements-voice.txt` |
 | Skills installation and provenance | `tools/skills.py`, `components/skills/`, `manifests/skills.json`, `docs/INTEGRATIONS.md` |
 | Services and code interpreter | `systemd/`, `containers/jupyter/`, `config/stack.env.example` |
 | Upstream patches | `patches/`, `tools/apply_patch_set.py`, `tools/capture_*patches.py` |

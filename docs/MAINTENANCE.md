@@ -140,10 +140,15 @@ picker, rerun welcome with that provider/model and check a real chat afterwards.
 The audio bridge honours `AUDIO_BRIDGE_PORT`. If changing it, also update both
 Open WebUI audio base URLs; set `CHATTERBOX_BASE` when moving the TTS backend.
 STT worker startup and decoding have separate timeouts, configurable through
-`WHISPER_STARTUP_TIMEOUT_SECONDS` (120 by default) and
-`WHISPER_DECODE_TIMEOUT_SECONDS` (300). A timeout reaps the local worker so the
+`STT_STARTUP_TIMEOUT_SECONDS` (120 by default) and
+`STT_DECODE_TIMEOUT_SECONDS` (300). A timeout reaps the TinyASR worker so the
 next request can start fresh. Worker stderr goes to service logs. Idle unload
-waits for decoding to finish and ignores timers cancelled by newer requests.
+(`STT_MODEL_IDLE_SECONDS`, default 300) waits for decoding to finish and ignores
+timers cancelled by newer requests. If the new settings are absent, existing
+`WHISPER_*` timeout settings still apply to TinyASR. After upgrading, check
+`/health` for `default_stt_backend: tinyasr` and make a real transcription.
+The installer does not change any saved Open WebUI audio settings: for TinyASR,
+its STT engine must point at the local OpenAI-compatible bridge.
 Speech stop takes effect after the current backend call; it does not interrupt
 Chatterbox mid-generation or stop its service.
 
