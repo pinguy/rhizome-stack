@@ -40,8 +40,8 @@
       "bytes": 5442
     },
     "README.md": {
-      "sha256": "7b8b7176b86904700ad06d08996f331d82213b85b12f90ce213a2109ff2d258a",
-      "bytes": 16939
+      "sha256": "49e235528ba3af80e75cabc837daf8674c9c11a081c4b5f4dac7d092fefbba39",
+      "bytes": 17765
     },
     "SECURITY.md": {
       "sha256": "a96d79fa9316cc2afb1e2f0914e37277c0296348777084d7fefa99184ac94c93",
@@ -68,8 +68,8 @@
       "bytes": 17906
     },
     "components/cohere-dictate.sh": {
-      "sha256": "968410deffb9cf933a8ff7667693279ae50137d546bda169e106c9260ddf2784",
-      "bytes": 8062
+      "sha256": "5d25306ce8417d125a84d4f0cc13381e6ac834123183a48085728bc4b39b50b7",
+      "bytes": 8355
     },
     "components/comet_atomic/comet_weightspace.py": {
       "sha256": "bd60f17d8c976358cd2e4980f0004e57c62fd240b4d79d6d76343c10741a6c37",
@@ -840,8 +840,8 @@
       "bytes": 247
     },
     "manifests/release-files.json": {
-      "sha256": "837977a82374315a00622d29c9176570726e77111f21c40a5ae1c22ed5fb8623",
-      "bytes": 15233
+      "sha256": "d8318703c21292cb9f768e13ca19b32641936c9c57643329eb9c1c3310a05b24",
+      "bytes": 15264
     },
     "manifests/skills.json": {
       "sha256": "5980ae3aae5b9755d73a7e39b1dafd84f9f8784489a21f6143587a9eb9255b6e",
@@ -1098,6 +1098,10 @@
     "tests/test_cutroom_integrity.py": {
       "sha256": "4189174789d064038c9702a6b0b80709729cb5baec9f06a2c66dcbe572b7ba65",
       "bytes": 8622
+    },
+    "tests/test_dictation.py": {
+      "sha256": "bbd6f4908564198b7f34e1d79b4f3ebcfb7ac593b6280ed257ae642c137ecc5f",
+      "bytes": 2895
     },
     "tests/test_lifecycle.py": {
       "sha256": "ac88824db54ed7e9db7c86c006e49c82ca8da8b8497f7ade16a52ba4f92562ca",

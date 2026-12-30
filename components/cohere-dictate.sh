@@ -69,50 +69,47 @@ processing_owner_is_alive() {
   [[ -n "$current_start_ticks" && "$current_start_ticks" == "$start_ticks" ]]
 }
 
-insert_text() {
+paste_text() {
   local text="$1"
 
-  # Best effort: ydotool (uinput) is usually most reliable on Wayland
-  if command -v ydotool >/dev/null 2>&1; then
-    if ydotool type "$text" >/dev/null 2>&1; then
-      return 0
-    fi
+  command -v ydotool >/dev/null 2>&1 || command -v wtype >/dev/null 2>&1 || return 1
+  printf '%s' "$text" | wl-copy --type 'text/plain;charset=utf-8' 2>/dev/null || return 1
+  sleep 0.08
+  # Paste exactly once. A successful key dispatch is not an app-level acknowledgement.
+  ydotool key 29:1 47:1 47:0 29:0 >/dev/null 2>&1 ||
+    wtype -M ctrl -k v -m ctrl >/dev/null 2>&1
+}
 
-    # Fallback to clipboard paste via ydotool keycodes
-    if command -v wl-copy >/dev/null 2>&1; then
-      printf '%s' "$text" | wl-copy
-      sleep 0.08
-      ydotool key 29:1 47:1 47:0 29:0 >/dev/null 2>&1 && return 0   # Ctrl+V
-      sleep 0.03
-      ydotool key 42:1 110:1 110:0 42:0 >/dev/null 2>&1 && return 0 # Shift+Insert
-    fi
+type_line() {
+  [[ -z "$1" ]] ||
+    ydotool type -- "$1" >/dev/null 2>&1 ||
+    wtype -- "$1" >/dev/null 2>&1 ||
+    xdotool type --delay 1 -- "$1" >/dev/null 2>&1
+}
+
+insert_text() {
+  local text="$1"
+  text="${text//$'\r\n'/$'\n'}"
+  text="${text//$'\r'/$'\n'}"
+
+  if [[ "$text" != *$'\n'* ]]; then
+    type_line "$text" || paste_text "$text"
+    return
   fi
 
-  # Wayland fallback: wtype
-  if command -v wl-copy >/dev/null 2>&1 && command -v wtype >/dev/null 2>&1; then
-    printf '%s' "$text" | wl-copy
-    sleep 0.08
-    wtype -M ctrl -k v -m ctrl >/dev/null 2>&1 && return 0
-    sleep 0.03
-    wtype -M leftctrl -k v -m leftctrl >/dev/null 2>&1 && return 0
-    sleep 0.03
-    wtype -M shift -k Insert -m shift >/dev/null 2>&1 && return 0
-  fi
+  # Clipboard paste preserves paragraphs without generating any Enter key events.
+  paste_text "$text" && return 0
 
-  if command -v wtype >/dev/null 2>&1; then
-    if wtype -- "$text"; then
-      return 0
-    fi
-  fi
-
-  # X11 fallback
-  if command -v xdotool >/dev/null 2>&1; then
-    if xdotool type --delay 1 -- "$text"; then
-      return 0
-    fi
-  fi
-
-  return 1
+  # Never pass multiline text to a typing tool: it can translate LF to bare Enter.
+  # Split explicitly so empty lines and a trailing line break are retained.
+  while [[ "$text" == *$'\n'* ]]; do
+    type_line "${text%%$'\n'*}" || return 1
+    ydotool key 42:1 28:1 28:0 42:0 >/dev/null 2>&1 ||
+      wtype -M shift -k Return -m shift >/dev/null 2>&1 ||
+      xdotool key shift+Return >/dev/null 2>&1 || return 1
+    text="${text#*$'\n'}"
+  done
+  type_line "$text"
 }
 
 save_last_transcript() {
@@ -133,7 +130,9 @@ repeat_last_transcript() {
   fi
 
   local text
-  text="$(<"$LAST_TRANSCRIPT_TXT")"
+  # The sentinel keeps command substitution from stripping saved line breaks.
+  text="$(cat -- "$LAST_TRANSCRIPT_TXT" && printf '.')" || return 1
+  text="${text%.}"
 
   if insert_text "$text"; then
     log "repeat_last_ok len=${#text}"
@@ -234,10 +233,10 @@ print(payload["text"])' < "$bridge_json")"; then
       text="$(<"$output")"
     fi
 
-    text="$(printf '%s' "$text" | sed -E 's/[[:space:]]+/ /g; s/^ //; s/ $//')"
+    text="$(printf '%s' "$text" | sed -E 's/[[:blank:]]+/ /g; s/^ //; s/ $//')"
     log "transcript_len=${#text}"
 
-    if [[ -z "$text" ]]; then
+    if [[ -z "${text//[[:space:]]/}" ]]; then
       notify "No speech detected" "Try speaking for 2-4 seconds"
       exit 0
     fi

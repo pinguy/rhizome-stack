@@ -272,6 +272,7 @@
     "tests/test_creative.py",
     "tests/test_creative_ui.py",
     "tests/test_cutroom_integrity.py",
+    "tests/test_dictation.py",
     "tests/test_lifecycle.py",
     "tests/test_media_recovery.py",
     "tests/test_memory_runtime.py",

@@ -243,12 +243,25 @@ under your installation root in place of `~`):
 | Pause/Break | `~/.local/share/rhizome-stack/components/cohere-dictate.sh` |
 | Scroll Lock | `~/.local/share/rhizome-stack/components/cohere-dictate.sh --repeat-last` |
 
-Press Pause once to record and again to type into the focused field. This needs
+Press Pause once to record and again to insert into the focused draft. Silence
+finalises speech segments inside the same take; resumed speech continues the
+transcript. Neither silence nor the stop shortcut submits the draft. This needs
 PipeWire (`pw-record`), FFmpeg, curl and a working typing tool such as ydotool,
 wtype or xdotool. Existing desktop bindings are not overwritten. Dictation checks
 that the bridge actually used TinyASR and otherwise runs the same model locally.
 The old shortcut filename is retained so existing bindings and saved text carry over.
-Scroll Lock retypes the last successful transcript without recording.
+Scroll Lock reinserts the last successful transcript without recording.
+Multiline dictation and replay prefer one Wayland clipboard paste
+(`wl-copy` plus ydotool or wtype); otherwise they insert line breaks with
+Shift+Enter, never bare Enter. Paste leaves the transcript on the clipboard.
+The focused app must support paste or treat Shift+Enter as a line break.
+
+To update just dictation on an existing TinyASR installation, back up the
+installed `components/cohere-dictate.sh` and replace it with the new copy,
+preserving its executable mode. To roll back, restore that backup while not
+recording. No service restart is needed. The old script can submit multiline
+text accidentally, so avoid multiline dictation or replay after rollback.
+
 For files, `components/transcribe.sh AUDIO` writes `components/transcript.txt`;
 export `STT_BACKEND=whisper` to run that command with the legacy decoder.
 
