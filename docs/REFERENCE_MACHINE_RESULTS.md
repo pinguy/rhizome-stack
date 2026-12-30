@@ -108,6 +108,12 @@ result, not a promise, and prompt processing, long-context behaviour and
 throughput under concurrent load are separate measurements this section does not
 claim.
 
+The [30 December Qwen4 update](STRATA_QWEN4_SSD_PREFIX.md) records the later
+0.1.97 deployment. Matched tests found a 5–9% decode loss versus 0.1.94, but SSD
+prefix restoration made a measured long-conversation reload 27% faster to
+first token. These are different metrics; the earlier ~64 token/s result
+remains a historical observation, not the current baseline.
+
 ## Image and video GPU hand-off
 
 The same GPUs also run the optional creative stack. Rhizome Stack therefore

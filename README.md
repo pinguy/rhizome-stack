@@ -18,6 +18,7 @@ regressions also run separately, but clean native Linux and WSL2 acceptance is p
 ## December update and reasoning research
 
 - [10 December reference-stack update](docs/STACK_UPDATE_2026-12-10.md): Qwen4 on Strata, dreaming, direct Open WebUI telemetry and CPU-only Scylla’s Band speech, with 512K context retained. These are local integration results, not new alpha.19 installer defaults.
+- [30 December inference update](docs/STRATA_QWEN4_SSD_PREFIX.md): SSD prefix restore cut first-token time after model unload from 25.54 s to 18.54 s on the reference Qwen4 profile. Includes the tested settings, rollback, and decode trade-offs. Not an installer default.
 - [BPPF Cognitive Objective](docs/BPPF.md): proposed Bayes–Popper–Pólya–Feynman evaluation and training objective. Not yet implemented or experimentally validated.
 
 ## What the reference box has actually done

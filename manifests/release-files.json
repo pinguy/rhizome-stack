@@ -322,6 +322,7 @@
     "workspace-template/ethics_engine/OpenWebUI_Instructions.txt",
     "docs/BPPF.md",
     "docs/STACK_UPDATE_2026-12-10.md",
+    "docs/STRATA_QWEN4_SSD_PREFIX.md",
     "tests/test_bppf.py",
     "tools/bppf/bppf_score.py",
     "tools/bppf/fixtures.py",

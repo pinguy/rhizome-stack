@@ -27,6 +27,10 @@ Alpha.19 installs the pinned source and can download both Gyro profiles with
 setup chooses hardware placement; no reference-machine tuning is copied. Verify
 the selected model with a real chat and tool call rather than a catalogue response.
 
+The [Qwen4 SSD prefix profile](STRATA_QWEN4_SSD_PREFIX.md) is a separate
+reference-machine result for the signed Q4-lite runtime. The portable Gyro
+installer does not apply those settings or persist conversation state to SSD.
+
 ### gpu-unlock
 
 gpu-unlock is a separate Linux kernel/initramfs project used on the reference
