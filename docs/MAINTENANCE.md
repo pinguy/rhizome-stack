@@ -5,7 +5,8 @@
 This repository is an off-box source backup for verified reference-stack
 changes as well as the portable distribution. Mirror portable code, pinned
 upstream references and sanitised validation and rollback instructions after
-local verification. Never mirror the running workspace wholesale: credentials,
+local verification. Use the [recovery runbook](RECOVERY.md) to rebuild from a
+fresh machine. Never mirror the running workspace wholesale: credentials,
 populated configuration, recordings, weights, memory and state need private
 backups. Publishing source here does not deploy it, restart a service, or
 create a downloadable release.

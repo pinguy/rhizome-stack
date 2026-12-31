@@ -122,6 +122,10 @@ Strata-backed saved Open WebUI chat.
 
 ## Start here
 
+Rebuilding after a disk or machine failure? Start with the
+[recovery runbook](docs/RECOVERY.md). This repository backs up the stack's
+rebuildable source, not the running machine's private data.
+
 Requirements: x86-64 Linux, Python **3.11–3.12**, an Arch/CachyOS or Debian/Ubuntu
 family distribution, and systemd user services. Under WSL2 use Ubuntu or Debian
 with systemd enabled. Downloads require internet access; the optional voice and
