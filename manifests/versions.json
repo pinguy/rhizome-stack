@@ -32,5 +32,6 @@
     "OpenClaw 2026.8.1 is deliberately not selected; it failed on the customised reference stack.",
     "A newer version must pass patch compatibility and full end-to-end tests before changing this pin.",
     "Creative model weights are optional, separately downloaded, revision-pinned and hash-verified."
-  ]
+  ],
+  "ucs_git": "5ae1e15b48c1825df34c0dc83decb5e6eea38e55"
 }

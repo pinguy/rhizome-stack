@@ -56,7 +56,8 @@ boundary are in [Reference-machine results](docs/REFERENCE_MACHINE_RESULTS.md).
 | --- | --- | --- |
 | OpenClaw gateway + Open WebUI | Agent runtime and browser interface, joined by a model adapter | Yes |
 | Pinned upstream patches | Preserve the integration against specific upstream builds | Yes |
-| Skills | Seven core reliability skills; fifteen bundled skills available on demand | Optional |
+| Skills | Seven core reliability skills; 22 bundled skills available on demand | Optional |
+| Five Rules + [UCS](docs/INTEGRATIONS.md#unified-cognition-system) | Operational guidance seeded into new workspaces; pinned Unified Cognition System for standalone CLI or embedding | Guidance by default; UCS is opt-in |
 | GLiNER + Ornith workforce | Optional routing advice and a bounded, text-only local worker under Rhizome | Optional; configured separately |
 | Semantic memory | Import your own documents, chat exports and RhizomeML data; hybrid retrieval | Optional |
 | Voice | Chatterbox-Nano TTS, TinyASR STT and local Voice Lab | Optional |

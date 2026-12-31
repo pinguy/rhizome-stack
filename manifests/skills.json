@@ -72,8 +72,20 @@
     "session-handover": {
       "profile": "core",
       "files": {
-        "SKILL.md": "250a5055784463efa93aca33fe19f8090f24a2515f285487774b6f767a5e417f"
-      }
+        "SKILL.md": "7f683338c78c9e0e6f7a7529d0de552ca241ffc7968129235939a48500350110"
+      },
+      "source": {
+        "kind": "adapted-upstream",
+        "repository": "https://github.com/pinguy/Skills",
+        "commit": "99e53d4501703a78fb87ad4221512029558802b7",
+        "original_files": {
+          "SKILL.md": "250a5055784463efa93aca33fe19f8090f24a2515f285487774b6f767a5e417f"
+        },
+        "adaptations": [
+          "Carry over the portable repair-on-discovery and partial-failure guidance; reference the bundled UCS CLI."
+        ]
+      },
+      "licence": "Apache-2.0"
     },
     "symlink-space-saver": {
       "profile": "extra",
@@ -125,6 +137,148 @@
         "SKILL.md": "6d286debcc93b38b71ffc3da7faa7e06993f9c29e9a8bd75f0bd5b8a2cecfbed",
         "references/research-job.md": "1da12ab0dbf012d1adbb4e7dfd9cf9d9a77788ec20736aecb3bd19b8a4594eaa",
         "references/stack-workforce.md": "a51f5fdc93441e0961afa32628971ca75e1f763d049f2151355aad5d81009e70"
+      }
+    },
+    "algorithmic-art": {
+      "profile": "extra",
+      "source": {
+        "kind": "adapted-upstream",
+        "repository": "https://github.com/anthropics/skills",
+        "commit": "719bc4d770751e89b8937629f83a2f87bcdef070",
+        "original_files": {
+          "templates/viewer.html": "86c79d7ce97d2599ebe4bd9b97fdeb7295c9d3ed61ceeb513cbe1b2bb5d1ce29"
+        },
+        "adaptations": [
+          "Remove trailing whitespace in templates/viewer.html."
+        ]
+      },
+      "licence": "Apache-2.0",
+      "files": {
+        "LICENSE.txt": "bc6b3af2f331cbc7fb0da1344efb2cbe5877a31498b4d70dbc7000f3405a1362",
+        "SKILL.md": "3bc4092c09804853186524c826bc0621b940bb6122c05b84496dff95388e6eef",
+        "templates/generator_template.js": "9ee0f1da52ef8f7bbfde1917123654880890d43f2d388642d71eab6dd78f94c4",
+        "templates/viewer.html": "815b37fbdb2cc6cc8554bfca8c149eff4140475d4f9603b612e787ce2b19b233"
+      }
+    },
+    "brand-guidelines": {
+      "profile": "extra",
+      "source": {
+        "kind": "upstream",
+        "repository": "https://github.com/anthropics/skills",
+        "commit": "719bc4d770751e89b8937629f83a2f87bcdef070"
+      },
+      "licence": "Apache-2.0",
+      "files": {
+        "LICENSE.txt": "bc6b3af2f331cbc7fb0da1344efb2cbe5877a31498b4d70dbc7000f3405a1362",
+        "SKILL.md": "1120b3769e2985cefb3d25be981b1f914abeba57ae079b83c20c666c164fa9fe"
+      }
+    },
+    "frontend-design": {
+      "profile": "extra",
+      "source": {
+        "kind": "upstream",
+        "repository": "https://github.com/anthropics/skills",
+        "commit": "719bc4d770751e89b8937629f83a2f87bcdef070"
+      },
+      "licence": "Apache-2.0",
+      "files": {
+        "LICENSE.txt": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
+        "SKILL.md": "d91970639e9f5c37682ac7ab60094d35f1c7c1f38d731bd56396563aee10c1d3"
+      }
+    },
+    "internal-comms": {
+      "profile": "extra",
+      "source": {
+        "kind": "adapted-upstream",
+        "repository": "https://github.com/anthropics/skills",
+        "commit": "719bc4d770751e89b8937629f83a2f87bcdef070",
+        "original_files": {
+          "examples/3p-updates.md": "087e4363c0f3513728a7e695eeb9ead5c3ecd12a4681b59340691180e65b68fc"
+        },
+        "adaptations": [
+          "Remove trailing whitespace in examples/3p-updates.md."
+        ]
+      },
+      "licence": "Apache-2.0",
+      "files": {
+        "LICENSE.txt": "bc6b3af2f331cbc7fb0da1344efb2cbe5877a31498b4d70dbc7000f3405a1362",
+        "SKILL.md": "067b7587a344a928fc6534ef66b1bcd591fc7c26d207ea7ca3334aeb678d6475",
+        "examples/3p-updates.md": "079703c5dc685b82df689fd69c9219b7a3c5b84bd85ff0ebdb99f5f50049686d",
+        "examples/company-newsletter.md": "30f81cfbdb03858a006169c72169024089c7c5d3d32611d337782da4f38c86b5",
+        "examples/faq-answers.md": "5ecd3356cd6666937f2ebefa753253edfdbdca15e368d07baf398bfcced72484",
+        "examples/general-comms.md": "4d3a4bb198a77626bcf018e96b2b45a2dbabed172d4ade0fcd70d23ae8a47a47"
+      }
+    },
+    "mcp-builder": {
+      "profile": "extra",
+      "source": {
+        "kind": "adapted-upstream",
+        "repository": "https://github.com/anthropics/skills",
+        "commit": "719bc4d770751e89b8937629f83a2f87bcdef070",
+        "original_files": {
+          "reference/node_mcp_server_v2.md": "49b2fe48f33910b743ae3a56353fffa5d5f252f531053f24f2da4e5914c0d3aa",
+          "reference/python_mcp_server.md": "2da52f77e675191014ca2e146a4b95aa04d0ca7dd7e2b100322df15ade685e80"
+        },
+        "adaptations": [
+          "Use local or synthetic examples without publishing email addresses or assuming a container output path."
+        ]
+      },
+      "licence": "Apache-2.0",
+      "files": {
+        "LICENSE.txt": "bc6b3af2f331cbc7fb0da1344efb2cbe5877a31498b4d70dbc7000f3405a1362",
+        "SKILL.md": "b483b56d6673134497e45489c317f26ae0f1429c194db0297e43073e17e6748c",
+        "reference/evaluation.md": "8c99479f8a2d22a636c38e274537aac3610879e26f34e0709825077c4576f427",
+        "reference/mcp_best_practices.md": "80fb4369a349447cf18ecdd7494fe7938b6065377e9f08c077cec411093a3007",
+        "reference/node_mcp_server.md": "ee3c95d812e450f6168b734390d0c9ef6f8ebeef041d73a122c972dfbd4d476a",
+        "reference/node_mcp_server_v2.md": "deb3e04fa2e823dd0f7d797dcdc84d4b7bf36b604c574b7c1cdbe7800f59e598",
+        "reference/python_mcp_server.md": "a09e248cca02f1e6551e144fc7d4e7972d5e39ad65bedae9552cf3bb64d56dfb",
+        "scripts/connections.py": "9403668a2041568772082a8b334122c1f88daf0541fb393af4522d0094a47a6e",
+        "scripts/evaluation.py": "49ed1d17cdce5da101b210197740713f49b935c29d4f339542a14b132658e6f7",
+        "scripts/example_evaluation.xml": "9272b348ddcc4b06ba562367ccd0770e018158c0068ac5116d5e34aaeff8777a",
+        "scripts/requirements.txt": "d5d7558b2368ecea9dfeed7d1fbc71ee9e0750bebd1282faa527d528a344c3c7"
+      }
+    },
+    "slack-gif-creator": {
+      "profile": "extra",
+      "source": {
+        "kind": "upstream",
+        "repository": "https://github.com/anthropics/skills",
+        "commit": "719bc4d770751e89b8937629f83a2f87bcdef070"
+      },
+      "licence": "Apache-2.0",
+      "files": {
+        "LICENSE.txt": "bc6b3af2f331cbc7fb0da1344efb2cbe5877a31498b4d70dbc7000f3405a1362",
+        "SKILL.md": "2efca615ce55a3edd8fc05c779068a8085816617991987e446606403cd3abb22",
+        "core/easing.py": "60bc943449802541f0f0881a874faa7ef408aaaf0b758fde756664ada7740452",
+        "core/frame_composer.py": "a127ea8f2a58893ea10a5c7b5cab4e2010af6515adc538676eb0cc14f5a03985",
+        "core/gif_builder.py": "b6f50d738c491ee0438a2e86e897f71cdab9792494ba4605f140befb0bddbf89",
+        "core/validators.py": "56bd19e3aae05f8387d78ec8185d6098b3dc909d1fa041211753da37212528a3",
+        "requirements.txt": "edc7108a0c6b56183566c71ee96830f6dc791e3b41952112d9cb56b33a6bd757"
+      }
+    },
+    "webapp-testing": {
+      "profile": "extra",
+      "source": {
+        "kind": "adapted-upstream",
+        "repository": "https://github.com/anthropics/skills",
+        "commit": "719bc4d770751e89b8937629f83a2f87bcdef070",
+        "original_files": {
+          "examples/static_html_automation.py": "9d533aafb875ee3ab8b8ebf8f5b9003ac8d999da3d09b285cce252e623140064",
+          "SKILL.md": "51b7349e77ec63b7744a6f63647e7566a0b4d2e301121cc10e8c2113af6556a2"
+        },
+        "adaptations": [
+          "Use local or synthetic examples without publishing email addresses or assuming a container output path.",
+          "Remove trailing whitespace in SKILL.md."
+        ]
+      },
+      "licence": "Apache-2.0",
+      "files": {
+        "LICENSE.txt": "bc6b3af2f331cbc7fb0da1344efb2cbe5877a31498b4d70dbc7000f3405a1362",
+        "SKILL.md": "091973e3bab0160124aff92e3317e8115b62ec5c0812606db0d98d4da6fe55cb",
+        "examples/console_logging.py": "ea46877289acb82da7e7ce59d0bc37c8977cd57e2a006d0c88d7a1c625bf95da",
+        "examples/element_discovery.py": "d63c89604a22f8845d724e95dda45db49b1bf57c25ce0a83afbb7b8da3d402f0",
+        "examples/static_html_automation.py": "6781f64300e63d66ab801a0bd957458a937e339a95ec6683be2d0fc15ffb4523",
+        "scripts/with_server.py": "b0dcf4918935b795f4eda9821579b9902119235ff4447f687a30286e7d0925fd"
       }
     }
   }

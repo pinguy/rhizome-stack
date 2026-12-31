@@ -8,9 +8,11 @@ metadata:
       bins: ["jq", "rg", "python"]
 ---
 
+<!-- Rhizome Stack adaptation: portable repair and recovery guidance. -->
+
 # Session handover
 
-Use this skill when pausing work, changing the lead model, mining session history, or preparing continuity for a fresh model that will wake up without the outgoing model's private context.
+Use this skill when work changes persistent state, pauses, or passes to another operator. Close out completed work with verification and rollback evidence; leave a durable handover for interrupted work when possible.
 
 ## Operating model
 
@@ -38,8 +40,9 @@ The purpose is operational continuity, not narrative completeness.
 
 ## Inputs
 
-For UCS sessions, `ucs.get_handover()` or
-`python scripts/run_ucs.py --memory /path/to/memory.db --handover` returns recent
+For UCS sessions, `ucs.get_handover()` or the bundled UCS CLI
+(`components/ucs/scripts/run_ucs.py` in Rhizome Stack) with
+`--memory /path/to/memory.db --handover` returns recent
 durable run records without calling a model. A `finished` run means its report
 was saved; inspect `hard_verifiers_passed`, `outcome_verifiers_run`, actual
 verifier details and any model-fallback warning before calling the task complete.
@@ -114,6 +117,20 @@ Omit empty prose, but never silently omit the protected-target, hazard, resource
 8. **Read it as the incoming shift**
    - Confirm a fresh model can continue safely without asking what happened.
    - Confirm it cannot mistake reserved work for free stock or completed work for outstanding work.
+
+## Repair on discovery
+
+When preparing or consuming a handover, confirm a suspected defect against
+current evidence. Fix it when it is safe, reversible, within the current task
+and authority, and has a clear verification path. Correct the handover and
+record the observed defect, change, verification and rollback. If blocked,
+record the exact blocker and first safe next action instead. A handover is not
+permission to cross an approval boundary or touch a protected target.
+
+After a failed or interrupted command, check whether state changed before
+retrying. An error or timeout does not prove that the operation had no effect.
+Keep real handovers, transcripts and populated receipts private when publishing
+portable examples.
 
 ## Useful command snippets
 

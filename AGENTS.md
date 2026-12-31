@@ -43,7 +43,7 @@ testing. A source checkout rollback does not undo package or database migrations
 | Import formats, deduplication and index generations | `tools/import_formats.py`, `tools/import_owner_data.py`, `tools/initialise_empty_memory.py`, `docs/MEMORY.md` |
 | Memory retrieval and OpenClaw plugin | `components/query_memory_archive.py`, `components/memory-rhizome/`, `components/sync_openwebui_memory.py` |
 | Speech | `components/openwebui_audio_bridge.py`, `components/chatterbox_nano_server.py`, TinyASR transcription components, `components/requirements-voice.txt` |
-| Skills installation and provenance | `tools/skills.py`, `components/skills/`, `manifests/skills.json`, `docs/INTEGRATIONS.md` |
+| Skills, Five Rules and UCS | `tools/skills.py`, `components/skills/`, `manifests/skills.json`, `workspace-template/SOUL.md`, `components/ucs/`, `docs/INTEGRATIONS.md` |
 | Services and code interpreter | `systemd/`, `containers/jupyter/`, `config/stack.env.example` |
 | Upstream patches | `patches/`, `tools/apply_patch_set.py`, `tools/capture_*patches.py` |
 | Distribution and verification | `manifests/release-files.json`, `tools/export_release.py`, `tools/build_release.py`, `tools/privacy_audit.py`, `tools/verify_release.py`, `tests/`, `.github/workflows/verify.yml` |
@@ -67,9 +67,9 @@ testing. A source checkout rollback does not undo package or database migrations
   Never run a full installer on the owner's machine merely to test a code change.
 - Preserve patch hash guards. An unexpected upstream file is a compatibility
   failure to investigate, not a reason to force a patch or remove its checks.
-- The thirteen upstream Skills are complete, byte-identical snapshots of a pinned
-  upstream revision. Owner-supplied stack skills have explicit per-entry
-  source/licence overrides and original hashes in `manifests/skills.json`.
+- Bundled Skills are complete snapshots of pinned public sources or documented
+  adaptations. Per-entry source/licence overrides and original hashes for
+  adapted files live in `manifests/skills.json`.
   Do not casually edit upstream snapshots in place. A deliberate refresh must retain
   helpers/references, provenance, licences and updated checksums in
   `manifests/skills.json`. Load a skill only when relevant. Its presence does not

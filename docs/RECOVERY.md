@@ -8,6 +8,7 @@ old machine's identity and data is a separate operation.
 | --- | --- |
 | Installer, service templates, version pins, selective patches and smoke checks | Credentials, provider logins, bot tokens, populated configs and local overrides |
 | Portable integration code, reference voice source and public model references | Chats, memory and indexes, databases, recordings, personal corrections, model weights and caches |
+| Five Rules, portable skills and UCS source | Personal skills and instructions, UCS journals, policy checkpoints and private document collections |
 | Lifeboat controller source and example configuration | Existing Lifeboat store, host-specific configuration, checkpoints and receipts |
 
 ## 1. Get chat working first
@@ -52,7 +53,11 @@ every optional profile.
    Scroll Lock and paragraph insertion in an isolated editor; no action should
    submit the draft. For reference read-aloud, see the
    [Scylla's Band integration](STACK_UPDATE_2026-12-10.md#open-webui-speech-scyllas-band-on-cpu).
-4. **Other components:** Add only the [integrations](INTEGRATIONS.md) you use.
+4. **Skills and UCS:** Fresh workspaces seed the Five Rules without copying a
+   personal profile. Add [optional skills](INTEGRATIONS.md#skills) and run
+   [UCS](INTEGRATIONS.md#unified-cognition-system) separately if you need it.
+   Existing workspace guidance and skill customisations are preserved.
+5. **Other components:** Add only the [integrations](INTEGRATIONS.md) you use.
    [Lifeboat](../components/lifeboat/README.md) source does not restore or arm
    the old recovery installation. Don't copy disk mounts, GPU device indexes
    or boot customisations blindly to replacement hardware.

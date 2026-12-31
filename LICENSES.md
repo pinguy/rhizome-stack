@@ -14,8 +14,10 @@ authorship over OpenClaw, Open WebUI or the other projects it connects.
 | TinyASR runtime and quantised models (optional; not bundled) | Apache-2.0 | https://github.com/dkaraush/tinyasr and https://huggingface.co/TelegramMessenger/TinyASR |
 | Silero VAD (downloaded for TinyASR) | MIT | https://github.com/snakers4/silero-vad |
 | Ollama integration | MIT | https://github.com/ollama/ollama |
-| Twelve unmodified upstream skill directories under `components/skills/` | Apache-2.0 (`third_party/skills-LICENSE`) | https://github.com/pinguy/Skills |
+| Skills vendored from `pinguy/Skills`, including the adapted handover skill | Apache-2.0 (`third_party/skills-LICENSE`) | https://github.com/pinguy/Skills |
+| General-purpose extras, with synthetic-example adaptations where noted | Apache-2.0 (each skill’s `LICENSE.txt`) | https://github.com/anthropics/skills |
 | Owner-supplied `ornith-research-workforce` and `openclaw-downstream-maintainer`, with stack adaptations | MIT (`LICENSE`) | Owner-supplied archive; per-entry provenance in `manifests/skills.json` |
+| UCS v0.7.16 runtime, framework, docs and tests | Apache-2.0 (`components/ucs/LICENSE`) | https://github.com/pinguy/Skills at the `ucs_git` pin in `manifests/versions.json` |
 | Optional GLiNER2 library and GLiNER2.5-Decide weights | Apache-2.0 upstream terms; weights are not bundled | https://github.com/fastino-ai/GLiNER2 and https://huggingface.co/fastino/GLiNER2.5-Decide |
 | ComfyUI installed at runtime | GPL-3.0 | https://github.com/Comfy-Org/ComfyUI |
 | ComfyUI-GGUF installed at runtime and one-line compatibility patch | Apache-2.0 | https://github.com/city96/ComfyUI-GGUF |
@@ -37,7 +39,8 @@ The upstream Skills snapshot is pinned to a full commit and every bundled skill 
 SHA-256 checked by `manifests/skills.json`. Keep the complete directories and
 their Apache notice together when redistributing them. The original MIT grant
 does not relicense those upstream files. Per-entry provenance/licence fields
-override the manifest-level upstream defaults for the two additional skills.
+override the manifest-level upstream defaults for adapted skills and skills
+from other sources.
 
 RhizomeML is a companion pipeline. The stack reads its JSON/JSONL interchange
 formats; it does not bundle its training code, dependencies or private indexes.

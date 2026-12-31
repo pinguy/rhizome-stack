@@ -5,7 +5,8 @@ runtimes and ownership clear.
 
 | Project | Integration here | Boundary |
 | --- | --- | --- |
-| [Skills](https://github.com/pinguy/Skills) | Thirteen complete upstream skill directories at a pinned revision, plus two owner-supplied stack skills | Installing a skill does not start its workflow or grant extra permissions |
+| [Skills](https://github.com/pinguy/Skills) | Seven core and fifteen optional skills from pinned public sources and reviewed stack adaptations | Installing a skill does not start its workflow or grant extra permissions |
+| [Unified Cognition System](#unified-cognition-system) | Pinned v0.7.16 runtime with the Five Rules as its operational core | Optional CLI/library; no automatic gateway routing, learning from chats, or state import |
 | [RhizomeML](https://github.com/pinguy/RhizomeML) | Imports its detailed/compact JSONL and PDF JSON formats with provenance | Training code, dependencies, model weights and existing private indexes stay separate |
 | [Chatterbox TTS add-on](https://github.com/pinguy/chatterbox-tts-addon) | Voice Lab is packaged here; browser extensions remain companion components | Its full installer overlaps this stack's audio service names and ports |
 | [GGUF Converter Studio](https://github.com/pinguy/GGUF-Converter-Studio) | Prepare a GGUF, then select it through the welcome wizard's advanced Ollama route | Conversion/build dependencies stay in the converter environment |
@@ -81,12 +82,18 @@ The core profile contains:
 - `risk-aware-retry`
 - `session-handover`
 
-Extras are blackboard, council-blackboard, local-model-runtime-profiler,
-chatterbox-tts-recovery, symlink-space-saver and video-clip-editor.
-The stack also bundles `ornith-research-workforce` and
-`openclaw-downstream-maintainer` as extras. See [the workforce guide](WORKFORCE.md)
+Stack extras are blackboard, council-blackboard, local-model-runtime-profiler,
+chatterbox-tts-recovery, symlink-space-saver, video-clip-editor,
+ornith-research-workforce and openclaw-downstream-maintainer. See [the workforce guide](WORKFORCE.md)
 for GLiNER advice, cheap basic work and stronger-model escalation.
 Selecting council-blackboard also selects its blackboard dependency.
+
+General-purpose extras are `algorithmic-art`, `brand-guidelines`,
+`frontend-design`, `internal-comms`, `mcp-builder`, `slack-gif-creator` and
+`webapp-testing`. The package includes their references and helpers; some
+require separately installed tools to run. The bundled collection is curated,
+not a mirror of the reference machine. Local-only workflows, populated notes,
+and skills or assets not reviewed for redistribution are not copied.
 
 The installer reads the default workspace from your OpenClaw config and copies
 skills into its `skills/` directory. Override it for another agent:
@@ -106,6 +113,36 @@ name and description, with full instructions loaded only when relevant. See
 [OpenClaw skill discovery](https://docs.openclaw.ai/tools/skills) for workspace
 scope and precedence. This package does not automatically start a council,
 send messages, run privileged commands or turn on every specialist tool.
+
+## Unified Cognition System
+
+New OpenClaw workspaces get the [Five Rules](../workspace-template/SOUL.md) as
+guidance, including **Hold Your Ground**. UCS loads the [public operational
+core](../components/ucs/framework/CORE.md) separately on every default solve
+and records its hash in the run receipt. Neither is a permission grant or an
+authentication mechanism.
+
+The checkout and stack install carry the UCS source, not its dependencies or
+state. From the checkout root (or the stack install directory), set up a
+separate Python 3.12 environment and do an offline check:
+
+```bash
+python3.12 -m venv "$HOME/.local/share/rhizome-ucs-venv"
+. "$HOME/.local/share/rhizome-ucs-venv/bin/activate"
+python -m pip install 'torch>=2.2,<3' --index-url https://download.pytorch.org/whl/cpu
+python -m pip install -r components/ucs/requirements-ucs.txt
+python components/ucs/UnifiedCognitionSystem.py --self-test
+ucs_state="$(mktemp -d)"
+python components/ucs/scripts/run_ucs.py --memory "$ucs_state/ucs.sqlite" \
+  --task 'Draft a checklist for verifying a local service restart' --skill session-handover
+python components/ucs/scripts/run_ucs.py --memory "$ucs_state/ucs.sqlite" --handover
+```
+
+The smoke run uses built-in drafts, not an external model. For an explicit
+model callback, outcome verifiers, or a durable blackboard, see the
+[UCS runtime guide](../components/ucs/docs/unified-cognition.md). No service
+or scheduler is installed for UCS. Keep its SQLite files, checkpoints,
+documents and any API credentials outside the checkout.
 
 ## RhizomeML
 
@@ -155,10 +192,13 @@ not verify chat or tool calling. See the [Ollama Modelfile reference](https://do
 | Repository | Revision used |
 | --- | --- |
 | Skills | `99e53d4501703a78fb87ad4221512029558802b7` |
+| UCS (Skills repository) | `5ae1e15b48c1825df34c0dc83decb5e6eea38e55` |
+| Anthropic Skills | `719bc4d770751e89b8937629f83a2f87bcdef070` |
 | RhizomeML | `746223badfa946f15dd955c03616624e5a31026b` |
 
-The thirteen upstream Skills are vendored byte-for-byte with Apache-2.0 retained under
-`third_party/skills-LICENSE`. The complete file checksums and core/extra grouping
+Upstream skills are pinned with Apache-2.0 terms retained. Per-entry provenance
+records adaptations such as the portable handover guidance and synthetic examples.
+The complete file checksums and core/extra grouping
 are in `manifests/skills.json`. Companion tools are linked, not automatically
 downloaded or installed.
 
