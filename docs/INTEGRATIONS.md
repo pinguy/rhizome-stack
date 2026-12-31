@@ -13,7 +13,6 @@ runtimes and ownership clear.
 | [Strata](https://github.com/Niko1221/Strata) | Pinned source installer, Gyro-S/Gyro-M setup, lazy loopback units and OpenClaw providers | No weights, tokens, logs, generated configs or host tuning are copied from the reference machine |
 | [gpu-unlock](https://github.com/Zagitta/gpu-unlock) | Explicit native-Linux v2.0 installer path for one NVIDIA PCI target | Boot-critical; requires GRUB, acknowledgement, reboot and host-specific verification |
 | [COMET-ATOMIC-2020](https://github.com/allenai/comet-atomic-2020) + [WeightSpace](https://pypi.org/project/weightspace/) | Pinned source, isolated modern runtime, bridge and verified checkpoint downloader | No checkpoint, edited variants, credentials or legacy Torch 1.5 environment are bundled |
-| Cutroom | Complete source, optional creative-profile UI build and loopback services | No projects, songs, generated media, logs, browser state or model weights |
 | Rhizome Lifeboat | Reviewed controller source, example config and regression tests | No host policy, privileged install, checkpoints, receipts, Monit config or automatic arming |
 
 ## Installer-managed reference integrations

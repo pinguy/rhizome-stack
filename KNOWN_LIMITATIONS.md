@@ -98,10 +98,6 @@
 - WAN Video Desk's T2V and I2V paths were accepted on the reference machine,
   but its roughly 28 GB optional model set and clean-machine GPU path still need
   separate native-Linux and WSL2 acceptance on each target.
-- Cutroom's UI and deterministic editor path passed reference-machine browser
-  acceptance, but this portable two-service layout and its clean-machine model
-  paths still need native-Linux and WSL2 acceptance. Projects, songs, generated
-  media and model weights are not bundled.
 - Lifeboat is distributed as reviewed controller source, tests and a deliberately
   incomplete example configuration. It is not installed, privileged, monitored
   or armed by Rhizome Stack. Safe deployment requires a host inventory, exact

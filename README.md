@@ -66,7 +66,6 @@ boundary are in [Reference-machine results](docs/REFERENCE_MACHINE_RESULTS.md).
 | Qwen Image Desk | Local image generation/editing from its desk or directly inside an Open WebUI chat | Optional |
 | MiniMax Music 3 | Local song generation from its desk or directly inside an Open WebUI chat | Optional |
 | Video Desk | WAN 2.2 or MiniMax H3 text/first-frame video, plus Lanczos or Real-ESRGAN 1080p masters | Optional |
-| Cutroom | Music-first planning, generation, timeline editing and deterministic FFmpeg rendering | Optional creative companion |
 | Strata + Gyro-S/Gyro-M | Pinned local MoE runtime, two lazy loopback APIs and OpenClaw providers | Optional; weights are separate downloads |
 | COMET-ATOMIC-2020 + WeightSpace | Modern commonsense generation, tensor inspection and budgeted model work | Optional; checkpoint is a separate verified download |
 | gpu-unlock | Hardware-gated NVIDIA tensor-throughput unlock | Explicit native-Linux boot-critical option only |
@@ -199,7 +198,6 @@ can resume.
 rhizome-stack creative qwen
 rhizome-stack creative minimax
 rhizome-stack creative wan
-rhizome-stack creative cutroom
 
 # Prepare, preview and select a local Chatterbox voice.
 rhizome-stack voice-lab
@@ -280,7 +278,7 @@ For files, `components/transcribe.sh AUDIO` transcribes with TinyASR and writes
 - [Memory formats, provenance and rebuilding](docs/MEMORY.md)
 - [Skills and companion projects](docs/INTEGRATIONS.md)
 - [GLiNER routing advice and the Ornith workforce](docs/WORKFORCE.md)
-- [ComfyUI, Qwen Image Desk, MiniMax Music 3, Video Desk and Cutroom](docs/CREATIVE.md)
+- [ComfyUI, Qwen Image Desk, MiniMax Music 3, and Video Desk](docs/CREATIVE.md)
 - [Browser showcase: all three desks and Open WebUI media embeds](docs/SHOWCASE.md)
 - [Measured reference-machine voice and GPU results](docs/REFERENCE_MACHINE_RESULTS.md)
 - [Updating and troubleshooting](docs/MAINTENANCE.md)

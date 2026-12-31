@@ -1,6 +1,5 @@
-"""Portable Cutroom and Lifeboat source boundaries."""
+"""Portable Lifeboat source boundaries."""
 
-import json
 import subprocess
 import sys
 from pathlib import Path
@@ -15,15 +14,8 @@ def check(condition: bool, message: str) -> None:
 
 
 def main() -> int:
-    cutroom = ROOT / "components/cutroom"
     lifeboat = ROOT / "components/lifeboat"
     for required in (
-        cutroom / "README.md",
-        cutroom / "ui/package.json",
-        cutroom / "ui/server.py",
-        cutroom / "backend/app.py",
-        cutroom / "backend/analysis.py",
-        cutroom / "backend/renderer.py",
         lifeboat / "README.md",
         lifeboat / "config.example.toml",
         lifeboat / "src/rhizome_lifeboat/checkpoint.py",
@@ -32,17 +24,9 @@ def main() -> int:
     ):
         check(required.is_file(), f"missing companion source: {required.relative_to(ROOT)}")
 
-    package = json.loads((cutroom / "ui/package.json").read_text())
-    check(package["name"] == "cutroom-ui", "unexpected Cutroom package")
-    check(package["version"] == "0.2.0-alpha.2", "unexpected Cutroom source revision")
-    for unit, port in (("cutroom-backend.service", "8843"), ("cutroom-ui.service", "8842")):
-        source = (ROOT / "systemd" / unit).read_text()
-        check(f"127.0.0.1" in source and port in source, f"{unit} is not loopback-scoped")
-
     shipped = "\n".join(
         path.read_text(errors="replace")
-        for component in (cutroom, lifeboat)
-        for path in component.rglob("*")
+        for path in lifeboat.rglob("*")
         if (path.is_file()
             and "__pycache__" not in path.parts
             and "node_modules" not in path.parts
@@ -66,7 +50,7 @@ def main() -> int:
         timeout=180,
     )
     check(result.returncode == 0, result.stdout + result.stderr)
-    print("PASS Cutroom and Lifeboat portable source boundaries")
+    print("PASS Lifeboat portable source boundaries")
     return 0
 
 

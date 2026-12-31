@@ -1,15 +1,11 @@
 # Optional creative setup
 
 The creative profile installs a separate pinned ComfyUI checkout under
-`$RHIZOME_STACK_ROOT/creative/ComfyUI`. It adds four loopback-only browser apps:
+`$RHIZOME_STACK_ROOT/creative/ComfyUI`. It adds three loopback-only browser apps:
 
 - Qwen Image Desk at `http://127.0.0.1:8841/image-studio/`
 - MiniMax Music 3 at `http://127.0.0.1:8830/`
 - Video Desk (WAN 2.2 + MiniMax H3) at `http://127.0.0.1:8840/video-studio/`
-- Cutroom at `http://127.0.0.1:8842/` with its internal backend on port 8843
-
-Cutroom's source and LTX workflow templates are included. Its projects, songs,
-outputs, logs, model weights and reference-machine state are excluded.
 
 ## Install
 
@@ -38,15 +34,9 @@ resumes partial transfers and refuses any file whose SHA-256 differs from
 rhizome-stack creative qwen
 rhizome-stack creative minimax
 rhizome-stack creative wan
-rhizome-stack creative cutroom
 rhizome-stack creative status
 rhizome-stack creative stop
 ```
-
-Cutroom is built during `--with-creative` from its pinned package lock. Its UI
-and backend use separate ports so they do not replace the standalone desks.
-They share ComfyUI, so generation remains single-flight and a queue refuses to
-take ownership of an engine it did not start. See `components/cutroom/README.md`.
 
 All three apps start ComfyUI on demand at `127.0.0.1:8188`. MiniMax Music and
 Video Desk require different memory profiles: they reuse only their own matching
@@ -108,6 +98,21 @@ inline; MP3s use Open WebUI's native file card and Preview player; MP4s use the
 pinned inline HTML5 player and remain editable in WAN Video Desk. Qwen edits and
 WAN image-to-video requests accept only an image upload owned by the
 authenticated Open WebUI user.
+
+## Upgrading from a release with Cutroom
+
+Cutroom and the dependent local music-video production workflow have been
+retired. This installer no longer stages them, but does not remove units or
+files from older installs. If the old units are present, disable and stop them
+before updating:
+
+```bash
+systemctl --user disable --now cutroom-ui.service cutroom-backend.service
+```
+
+Keep any existing projects and media under
+`$RHIZOME_STACK_ROOT/creative/state/cutroom` when removing old application
+files. The standalone creative desks above do not use that project directory.
 
 ## Hardware and WSL2
 

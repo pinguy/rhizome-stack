@@ -1,7 +1,10 @@
 # Changelog
 
-## Unreleased - 2026-12-24
+## Unreleased
 
+- Retire Cutroom and its dependent local music-video production workflow.
+  The creative profile still ships Qwen Image Desk, MiniMax Music 3 and WAN
+  Video Desk. Existing Cutroom project data is not removed.
 - Record Rhizome's own runtime in the reference results: the Qwen4 MoE
   (tagged 35b-a3b; Ollama metadata reports 56.4B parameters, and the file
   size backs the metadata) decodes at ~64 token/s median on the RTX 3060 hot

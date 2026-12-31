@@ -16,32 +16,32 @@
       "bytes": 136
     },
     "AGENTS.md": {
-      "sha256": "bb4b7ea3faa8b1c3d3847458220ddaa75dece04b73f8702ab95c5f0b562d595f",
-      "bytes": 10139
+      "sha256": "2d372c6f5bf961ef01fd224bf75daafb287467881ddc88d04a63b69ae8ec9ed5",
+      "bytes": 10152
     },
     "CHANGELOG.md": {
-      "sha256": "b6653bdc32e5c9ab0d65598079903d5056a4e586e95a19a31beab03704f8056f",
-      "bytes": 20009
+      "sha256": "dc63f6d48230d48dbd8cfef42892079156787fb349c0ab027c3cd1b49e9789e9",
+      "bytes": 20206
     },
     "CONTRIBUTING.md": {
       "sha256": "2bfbecec36a7d23d4a9bb8b0a585eda9f1c718fe26a83fa53a7df90a9d2d4213",
       "bytes": 1429
     },
     "KNOWN_LIMITATIONS.md": {
-      "sha256": "902e4b18fb08f8b20bf2fcb569fee25e75a0a7bec19ed7ba4ab250e27a6b5a70",
-      "bytes": 8838
+      "sha256": "173bb2beb9d24be886f440093d2218d721ebe4ddf9494886b76ee3ef30931392",
+      "bytes": 8558
     },
     "LICENSE": {
       "sha256": "67ea3970ebe4b38715135fd1d41d1c4ca5dcd60cd8fa3839a1c46fd4eb85e801",
       "bytes": 1309
     },
     "LICENSES.md": {
-      "sha256": "bc54877bf309628936490518c2b4753b1b4db36d5e344083fb6a702a2243d60b",
-      "bytes": 5350
+      "sha256": "cd2f4c829e66e3e6857404ea870e14660ec974aef5fd994454df4514bf1d34aa",
+      "bytes": 5537
     },
     "README.md": {
-      "sha256": "f16a43f44da970b9a3c565e2838e4863c3aaead5ffb3adae6f2534d01c6feb52",
-      "bytes": 17901
+      "sha256": "b85093512c4247f953ebed9094fa5a9d2d1a64a217a3f96a8c7cbdc19ace79b7",
+      "bytes": 18183
     },
     "SECURITY.md": {
       "sha256": "a96d79fa9316cc2afb1e2f0914e37277c0296348777084d7fefa99184ac94c93",
@@ -52,8 +52,8 @@
       "bytes": 15
     },
     "bin/rhizome-stack": {
-      "sha256": "c342b2901ef129f8d53aa19d62b6cba8c65f102c0053cc414f5b7f36f1ce1512",
-      "bytes": 5839
+      "sha256": "0342226beb7c9c9452d2264f6f2bbd1d42c14ede41d4872726d96812df0a4a60",
+      "bytes": 5549
     },
     "components/chatterbox_nano_server.py": {
       "sha256": "549cc62de487cd8ee46279a8b36f08de712cb223f3569fd84ebb57a9ebefb89f",
@@ -158,190 +158,6 @@
     "components/creative/wan-video-desk/upscaler.py": {
       "sha256": "751aac6b2bb1339d3afb0c00a2a72f3b68cf555cc3b9a06b531f0c6fd0dedba3",
       "bytes": 15813
-    },
-    "components/cutroom/README.md": {
-      "sha256": "d164afcaacbedfd9a9d910e060389748037b0bef95092626be2455b830de0966",
-      "bytes": 2522
-    },
-    "components/cutroom/backend/analysis.py": {
-      "sha256": "135ac1626751e39c3576b8b55ea7b53d198a3ef759bb2ff4af4a4bf7ee4bf33b",
-      "bytes": 7916
-    },
-    "components/cutroom/backend/app.py": {
-      "sha256": "ef0989324000822b2c70cad905be87d432a7b7cf09577489e9cc4cf761644312",
-      "bytes": 73565
-    },
-    "components/cutroom/backend/engine.py": {
-      "sha256": "cd93991b8f5619c8f9a692bec95feb2cb1165ed3e331e3ed1e1a736b8adca85a",
-      "bytes": 45810
-    },
-    "components/cutroom/backend/h3_runner.py": {
-      "sha256": "186b57aa6a92f00933a5939d89736ccb3febffdc45a3e5fa6dd2587cfe0b1f8f",
-      "bytes": 3892
-    },
-    "components/cutroom/backend/image_presets.py": {
-      "sha256": "3829060c867b8dd00b6f64ca68678541c567acfc3f23cead72594c1b83a80fa4",
-      "bytes": 4044
-    },
-    "components/cutroom/backend/image_static/app.css": {
-      "sha256": "1abef787fc2771e7cbffa7cd4ace5da535f34ad2d83a286643fb449a15800d0b",
-      "bytes": 12328
-    },
-    "components/cutroom/backend/image_static/app.js": {
-      "sha256": "6cfc712169227b07421777397640115a91799eea1deb88de7e54c74a5f088f6f",
-      "bytes": 20567
-    },
-    "components/cutroom/backend/image_static/icon.svg": {
-      "sha256": "61a8bb542075e82f1b6a4d42674d81cdd8e092c01f495eedfcf632b8af1c4dd6",
-      "bytes": 544
-    },
-    "components/cutroom/backend/image_static/index.html": {
-      "sha256": "eabefa389cd1533db99861c765b32e75cb45c98b5bba3358d3ef7dcecce7f4c8",
-      "bytes": 7054
-    },
-    "components/cutroom/backend/image_static/manifest.webmanifest": {
-      "sha256": "1eae0d0712c48d2a2e02da396f6cfff5477f739b99d791540058e1cc2b52f35c",
-      "bytes": 342
-    },
-    "components/cutroom/backend/image_static/sw.js": {
-      "sha256": "f411241def4f28dfb02ed7ff93c12bb883be1b4cb9a9589a55df56c630ae4bef",
-      "bytes": 902
-    },
-    "components/cutroom/backend/renderer.py": {
-      "sha256": "0738172f8f8069924b61d42eabc749adb232238797325dfa5f3359bff24c32d3",
-      "bytes": 8862
-    },
-    "components/cutroom/backend/static/app.css": {
-      "sha256": "c9594be6029b4d59eb6f56dcbc7453e7ea5873abaa3d77d8323e5641420cd511",
-      "bytes": 28093
-    },
-    "components/cutroom/backend/static/app.js": {
-      "sha256": "6cca92480d1a51c782a3959335e763b4ea91f24d675504adee4096209403f331",
-      "bytes": 73735
-    },
-    "components/cutroom/backend/static/icon.svg": {
-      "sha256": "5d1f3fc8469af580c3e6eb907502ba401b79b3a649e8808ba9314870357d566e",
-      "bytes": 575
-    },
-    "components/cutroom/backend/static/index.html": {
-      "sha256": "b564a449526817bfcaa4d8124458cbe3f7ddfb194f4cfee8109867d3fea8d6c6",
-      "bytes": 14822
-    },
-    "components/cutroom/backend/static/manifest.webmanifest": {
-      "sha256": "4439c1c35baae7e2cf84eeb5a70fcf7c1672c22dc537e99060a171d7cdfe359e",
-      "bytes": 427
-    },
-    "components/cutroom/backend/static/sw.js": {
-      "sha256": "2505c8a2481d085042ffb866852e1ac68c1cdc882cf85ecbc228c4a152ed2def",
-      "bytes": 1054
-    },
-    "components/cutroom/backend/upscaler.py": {
-      "sha256": "751aac6b2bb1339d3afb0c00a2a72f3b68cf555cc3b9a06b531f0c6fd0dedba3",
-      "bytes": 15813
-    },
-    "components/cutroom/backend/video_static/app.css": {
-      "sha256": "fd033fb681e238fa0ff4d9c6dded2cc4e432d3a2aba88216c98516111ced6791",
-      "bytes": 20408
-    },
-    "components/cutroom/backend/video_static/app.js": {
-      "sha256": "c47259a4f05c4edbc57a8cc75e8f7b207636910c31863d4343bc1f96fe9bdf4a",
-      "bytes": 38514
-    },
-    "components/cutroom/backend/video_static/icon.svg": {
-      "sha256": "8f827d8e2eebf0d8ea884be56ac535176bcaba52ec13c895ebcda22bb6264df9",
-      "bytes": 528
-    },
-    "components/cutroom/backend/video_static/index.html": {
-      "sha256": "528d332e89f5385585ea15abefb263c449314410f25801cd4fb49e0ff553fc62",
-      "bytes": 12806
-    },
-    "components/cutroom/backend/video_static/manifest.webmanifest": {
-      "sha256": "783bb442663be8bd59d4e82da61c8bcec2f1828996f4ccdf6c5f06cea353500b",
-      "bytes": 280
-    },
-    "components/cutroom/backend/video_static/sw.js": {
-      "sha256": "f8f8ba24f62255b06d1564c061320991c53621765fb02f4124235a665098e88a",
-      "bytes": 1112
-    },
-    "components/cutroom/backend/workflows/ltx_i2v.json": {
-      "sha256": "90373ad528cdd8886e56b898c372037ffe1c14e0f7df1b8319ca73d9d07c23f1",
-      "bytes": 3252
-    },
-    "components/cutroom/backend/workflows/ltx_t2v.json": {
-      "sha256": "f231fe31354189a51a2889e86752b6ac0e4d619373ea0b1d327315c3213aa1f9",
-      "bytes": 3029
-    },
-    "components/cutroom/backend/workflows/ltx_t2v_quality_anchor.json": {
-      "sha256": "825a61b71f53a1b1ae693773f089642249e11f9ef472e62c49482f1d918f2e56",
-      "bytes": 4870
-    },
-    "components/cutroom/ui/DESIGN.md": {
-      "sha256": "65020f98ac8e90b02f7134c2a92ab014cb98f991857e7ae56305011c845cc637",
-      "bytes": 1339
-    },
-    "components/cutroom/ui/index.html": {
-      "sha256": "af553b70262f575959c68087142a8f6fb56a66900a25ba57095bac54f9fc0aeb",
-      "bytes": 347
-    },
-    "components/cutroom/ui/package-lock.json": {
-      "sha256": "7a3a58be33b24b27a371e4a909f42d3083c1f2e7923f448f96a69601658952b8",
-      "bytes": 69590
-    },
-    "components/cutroom/ui/package.json": {
-      "sha256": "99eb97796df9e4a1714fa3e1c3d3e52f2d0c83d84740877403f52f5ccb6d88eb",
-      "bytes": 546
-    },
-    "components/cutroom/ui/server.py": {
-      "sha256": "40a8b44ce37088f1e4b784d593efd420c7d9eb1c2864a6d03c269fcbb1837374",
-      "bytes": 6784
-    },
-    "components/cutroom/ui/src/App.tsx": {
-      "sha256": "7e7f4e16233eb3ba4071bb47499f945b2a58b9962ee9efa78ddef1becdd1d21e",
-      "bytes": 32650
-    },
-    "components/cutroom/ui/src/api.ts": {
-      "sha256": "d2747a2345a31c72f4bb19f5afc51a23343046ed13f370384b6dc18d0dce79ac",
-      "bytes": 4360
-    },
-    "components/cutroom/ui/src/components/ProductionWorkspace.tsx": {
-      "sha256": "26c044c43d29ad3e3145354cabca039ab45d2ce6497fd2ff8759a4754fc3f2f6",
-      "bytes": 28352
-    },
-    "components/cutroom/ui/src/components/Timeline.tsx": {
-      "sha256": "d91c60da92312a68536bea952b7a288171e855f8c06eb336303d6ddf1b525338",
-      "bytes": 7365
-    },
-    "components/cutroom/ui/src/editor.test.ts": {
-      "sha256": "e9ae3a8cb21198f6a7c0f57085ed2c381fcba7ea996cca99a0bfcad8c15bada5",
-      "bytes": 1888
-    },
-    "components/cutroom/ui/src/editor.ts": {
-      "sha256": "680bdf77686c8b61b9a226102845ebf75e6581b986359f8bf09c13bc713b9d5b",
-      "bytes": 5849
-    },
-    "components/cutroom/ui/src/main.tsx": {
-      "sha256": "806173917b12038a05079d5d10bee3b6679a7222e4c95bfc41ff737f0979b0a6",
-      "bytes": 242
-    },
-    "components/cutroom/ui/src/styles.css": {
-      "sha256": "65a617d7ee54211ec6b44d9137c923aa27d4e03a38710df2a3e4a0f6ee5f2246",
-      "bytes": 38759
-    },
-    "components/cutroom/ui/src/types.ts": {
-      "sha256": "e7cf5c960268d13ea2ad2257b9fe48b8264f1eb137127009f040588823446d95",
-      "bytes": 4366
-    },
-    "components/cutroom/ui/tsconfig.json": {
-      "sha256": "e34b9e86ade5665af88225644c777328180aaaf9c4a39624968c4284f4fce3ef",
-      "bytes": 540
-    },
-    "components/cutroom/ui/tsconfig.node.json": {
-      "sha256": "3dc28b63563e20fab0d9f652f3039ed50e6c46bbdec66631a14822e8309b230d",
-      "bytes": 231
-    },
-    "components/cutroom/ui/vite.config.ts": {
-      "sha256": "6104352b9f025a4c6583e374211f1296cf8dfe7b44df439e04d3217327771982",
-      "bytes": 373
     },
     "components/lifeboat/README.md": {
       "sha256": "9fce40b799920695dbf28bcc82362bf79ba270dc8eec894b1752c83b9e9b30db",
@@ -531,6 +347,22 @@
       "sha256": "abf9317a50612252bb6b654af762baec9c33023be22a5b02f9b965b1c7375745",
       "bytes": 1691
     },
+    "components/skills/algorithmic-art/LICENSE.txt": {
+      "sha256": "bc6b3af2f331cbc7fb0da1344efb2cbe5877a31498b4d70dbc7000f3405a1362",
+      "bytes": 11345
+    },
+    "components/skills/algorithmic-art/SKILL.md": {
+      "sha256": "3bc4092c09804853186524c826bc0621b940bb6122c05b84496dff95388e6eef",
+      "bytes": 19769
+    },
+    "components/skills/algorithmic-art/templates/generator_template.js": {
+      "sha256": "9ee0f1da52ef8f7bbfde1917123654880890d43f2d388642d71eab6dd78f94c4",
+      "bytes": 7826
+    },
+    "components/skills/algorithmic-art/templates/viewer.html": {
+      "sha256": "815b37fbdb2cc6cc8554bfca8c149eff4140475d4f9603b612e787ce2b19b233",
+      "bytes": 20785
+    },
     "components/skills/blackboard/SKILL.md": {
       "sha256": "766e2892c4968fb1f8f01b86636ebe01440c7fb811e3724ca50aa7545037e7ad",
       "bytes": 7645
@@ -546,6 +378,14 @@
     "components/skills/blackboard/scripts/blackboard.py": {
       "sha256": "9a7b06797022e32cc0d98da5dbe801096b7d557905150c78246b3f305d3d6e88",
       "bytes": 54866
+    },
+    "components/skills/brand-guidelines/LICENSE.txt": {
+      "sha256": "bc6b3af2f331cbc7fb0da1344efb2cbe5877a31498b4d70dbc7000f3405a1362",
+      "bytes": 11345
+    },
+    "components/skills/brand-guidelines/SKILL.md": {
+      "sha256": "1120b3769e2985cefb3d25be981b1f914abeba57ae079b83c20c666c164fa9fe",
+      "bytes": 2235
     },
     "components/skills/chatterbox-tts-recovery/SKILL.md": {
       "sha256": "946ac89f7e298a6f5a4fe35a6873ae8b6f3128e3cf16228fa241dfe06c105e4c",
@@ -567,6 +407,38 @@
       "sha256": "f271d148b926693317684281d8775dd5ad89542129faa75fff9b532249755687",
       "bytes": 29889
     },
+    "components/skills/frontend-design/LICENSE.txt": {
+      "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
+      "bytes": 10174
+    },
+    "components/skills/frontend-design/SKILL.md": {
+      "sha256": "d91970639e9f5c37682ac7ab60094d35f1c7c1f38d731bd56396563aee10c1d3",
+      "bytes": 9390
+    },
+    "components/skills/internal-comms/LICENSE.txt": {
+      "sha256": "bc6b3af2f331cbc7fb0da1344efb2cbe5877a31498b4d70dbc7000f3405a1362",
+      "bytes": 11345
+    },
+    "components/skills/internal-comms/SKILL.md": {
+      "sha256": "067b7587a344a928fc6534ef66b1bcd591fc7c26d207ea7ca3334aeb678d6475",
+      "bytes": 1511
+    },
+    "components/skills/internal-comms/examples/3p-updates.md": {
+      "sha256": "079703c5dc685b82df689fd69c9219b7a3c5b84bd85ff0ebdb99f5f50049686d",
+      "bytes": 3331
+    },
+    "components/skills/internal-comms/examples/company-newsletter.md": {
+      "sha256": "30f81cfbdb03858a006169c72169024089c7c5d3d32611d337782da4f38c86b5",
+      "bytes": 3295
+    },
+    "components/skills/internal-comms/examples/faq-answers.md": {
+      "sha256": "5ecd3356cd6666937f2ebefa753253edfdbdca15e368d07baf398bfcced72484",
+      "bytes": 2366
+    },
+    "components/skills/internal-comms/examples/general-comms.md": {
+      "sha256": "4d3a4bb198a77626bcf018e96b2b45a2dbabed172d4ade0fcd70d23ae8a47a47",
+      "bytes": 602
+    },
     "components/skills/invariant-guarded-debugging/SKILL.md": {
       "sha256": "f49aa2308ca944f241c440a39454da08d3de7babc42e1d7bf50f19a69bf9fef5",
       "bytes": 17878
@@ -574,6 +446,50 @@
     "components/skills/local-model-runtime-profiler/SKILL.md": {
       "sha256": "a502126d0638de1f94686782096709024326fa19e02b69e69eb80cb9ed14df7f",
       "bytes": 21032
+    },
+    "components/skills/mcp-builder/LICENSE.txt": {
+      "sha256": "bc6b3af2f331cbc7fb0da1344efb2cbe5877a31498b4d70dbc7000f3405a1362",
+      "bytes": 11345
+    },
+    "components/skills/mcp-builder/SKILL.md": {
+      "sha256": "b483b56d6673134497e45489c317f26ae0f1429c194db0297e43073e17e6748c",
+      "bytes": 11129
+    },
+    "components/skills/mcp-builder/reference/evaluation.md": {
+      "sha256": "8c99479f8a2d22a636c38e274537aac3610879e26f34e0709825077c4576f427",
+      "bytes": 21663
+    },
+    "components/skills/mcp-builder/reference/mcp_best_practices.md": {
+      "sha256": "80fb4369a349447cf18ecdd7494fe7938b6065377e9f08c077cec411093a3007",
+      "bytes": 7330
+    },
+    "components/skills/mcp-builder/reference/node_mcp_server.md": {
+      "sha256": "ee3c95d812e450f6168b734390d0c9ef6f8ebeef041d73a122c972dfbd4d476a",
+      "bytes": 28745
+    },
+    "components/skills/mcp-builder/reference/node_mcp_server_v2.md": {
+      "sha256": "deb3e04fa2e823dd0f7d797dcdc84d4b7bf36b604c574b7c1cdbe7800f59e598",
+      "bytes": 35237
+    },
+    "components/skills/mcp-builder/reference/python_mcp_server.md": {
+      "sha256": "a09e248cca02f1e6551e144fc7d4e7972d5e39ad65bedae9552cf3bb64d56dfb",
+      "bytes": 25142
+    },
+    "components/skills/mcp-builder/scripts/connections.py": {
+      "sha256": "9403668a2041568772082a8b334122c1f88daf0541fb393af4522d0094a47a6e",
+      "bytes": 4875
+    },
+    "components/skills/mcp-builder/scripts/evaluation.py": {
+      "sha256": "49ed1d17cdce5da101b210197740713f49b935c29d4f339542a14b132658e6f7",
+      "bytes": 12579
+    },
+    "components/skills/mcp-builder/scripts/example_evaluation.xml": {
+      "sha256": "9272b348ddcc4b06ba562367ccd0770e018158c0068ac5116d5e34aaeff8777a",
+      "bytes": 1194
+    },
+    "components/skills/mcp-builder/scripts/requirements.txt": {
+      "sha256": "d5d7558b2368ecea9dfeed7d1fbc71ee9e0750bebd1282faa527d528a344c3c7",
+      "bytes": 29
     },
     "components/skills/minimum-sufficient-change/SKILL.md": {
       "sha256": "4123fd247600041ca006e59415c78e022128b5c97335eae812664596ac5f7e25",
@@ -612,8 +528,36 @@
       "bytes": 23833
     },
     "components/skills/session-handover/SKILL.md": {
-      "sha256": "250a5055784463efa93aca33fe19f8090f24a2515f285487774b6f767a5e417f",
-      "bytes": 6663
+      "sha256": "7f683338c78c9e0e6f7a7529d0de552ca241ffc7968129235939a48500350110",
+      "bytes": 7550
+    },
+    "components/skills/slack-gif-creator/LICENSE.txt": {
+      "sha256": "bc6b3af2f331cbc7fb0da1344efb2cbe5877a31498b4d70dbc7000f3405a1362",
+      "bytes": 11345
+    },
+    "components/skills/slack-gif-creator/SKILL.md": {
+      "sha256": "2efca615ce55a3edd8fc05c779068a8085816617991987e446606403cd3abb22",
+      "bytes": 7841
+    },
+    "components/skills/slack-gif-creator/core/easing.py": {
+      "sha256": "60bc943449802541f0f0881a874faa7ef408aaaf0b758fde756664ada7740452",
+      "bytes": 6265
+    },
+    "components/skills/slack-gif-creator/core/frame_composer.py": {
+      "sha256": "a127ea8f2a58893ea10a5c7b5cab4e2010af6515adc538676eb0cc14f5a03985",
+      "bytes": 4548
+    },
+    "components/skills/slack-gif-creator/core/gif_builder.py": {
+      "sha256": "b6f50d738c491ee0438a2e86e897f71cdab9792494ba4605f140befb0bddbf89",
+      "bytes": 9847
+    },
+    "components/skills/slack-gif-creator/core/validators.py": {
+      "sha256": "56bd19e3aae05f8387d78ec8185d6098b3dc909d1fa041211753da37212528a3",
+      "bytes": 3785
+    },
+    "components/skills/slack-gif-creator/requirements.txt": {
+      "sha256": "edc7108a0c6b56183566c71ee96830f6dc791e3b41952112d9cb56b33a6bd757",
+      "bytes": 66
     },
     "components/skills/symlink-space-saver/SKILL.md": {
       "sha256": "f0746bbb3eadea7082e2dea8ea1f8fa38331abf7c8e7f87fa5b24933e38a248e",
@@ -622,6 +566,30 @@
     "components/skills/video-clip-editor/SKILL.md": {
       "sha256": "b92de85d3e7daf637d3b03ae3c480267b636ca5f1401dbd03c266348853f1e23",
       "bytes": 3381
+    },
+    "components/skills/webapp-testing/LICENSE.txt": {
+      "sha256": "bc6b3af2f331cbc7fb0da1344efb2cbe5877a31498b4d70dbc7000f3405a1362",
+      "bytes": 11345
+    },
+    "components/skills/webapp-testing/SKILL.md": {
+      "sha256": "091973e3bab0160124aff92e3317e8115b62ec5c0812606db0d98d4da6fe55cb",
+      "bytes": 3970
+    },
+    "components/skills/webapp-testing/examples/console_logging.py": {
+      "sha256": "ea46877289acb82da7e7ce59d0bc37c8977cd57e2a006d0c88d7a1c625bf95da",
+      "bytes": 1027
+    },
+    "components/skills/webapp-testing/examples/element_discovery.py": {
+      "sha256": "d63c89604a22f8845d724e95dda45db49b1bf57c25ce0a83afbb7b8da3d402f0",
+      "bytes": 1463
+    },
+    "components/skills/webapp-testing/examples/static_html_automation.py": {
+      "sha256": "6781f64300e63d66ab801a0bd957458a937e339a95ec6683be2d0fc15ffb4523",
+      "bytes": 982
+    },
+    "components/skills/webapp-testing/scripts/with_server.py": {
+      "sha256": "b0dcf4918935b795f4eda9821579b9902119235ff4447f687a30286e7d0925fd",
+      "bytes": 3693
     },
     "components/strata_peer_unload.py": {
       "sha256": "1ea0e138790b31f3cd509a528716032f402d2c08fc66e4a162b164c97e7be8ce",
@@ -643,6 +611,54 @@
       "sha256": "effe1688181a1e53c032c909d65a78fb9d735d61d490bfb8a28b05f34393340c",
       "bytes": 5986
     },
+    "components/ucs/LICENSE": {
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "bytes": 11357
+    },
+    "components/ucs/UnifiedCognitionSystem.py": {
+      "sha256": "2fb2c78bd93939d9157f6f573768be8f90ce548466a470f6a916f44fc6cc4b55",
+      "bytes": 325190
+    },
+    "components/ucs/docs/unified-cognition.md": {
+      "sha256": "d788164f0128953e22856d5e5636edbf1e5cade62ac0765852597a9b6065180c",
+      "bytes": 18144
+    },
+    "components/ucs/framework/CORE.md": {
+      "sha256": "d400c145cc497d98481cc73ea58f7010562ecd8a99c4287c8e25e2e780da405f",
+      "bytes": 9023
+    },
+    "components/ucs/requirements-ucs.txt": {
+      "sha256": "9633c187cd2d454b2653de5aae66a0ed4c86ac336c141c0b8e0482a481446735",
+      "bytes": 277
+    },
+    "components/ucs/scripts/run_ucs.py": {
+      "sha256": "887adf16967a7dee08589a6417af82c3873d562107470af6b7c8fb5ceb8eccee",
+      "bytes": 5528
+    },
+    "components/ucs/tests/test_framework_integration.py": {
+      "sha256": "a6fd67271f9af197ebb2abced9a50cf8e57521921824a6adb1ec07c8efa2d2cb",
+      "bytes": 15520
+    },
+    "components/ucs/tests/test_ucs.py": {
+      "sha256": "f07f344e6f7314304cfdfd9664ef843334fa259cbc8e11e4aef5f7cb1113767d",
+      "bytes": 9981
+    },
+    "components/ucs/tests/test_ucs_hardening.py": {
+      "sha256": "82b12ca0d5ab179d429a44437463d8f05136dfffa6681239fcf05ba009907926",
+      "bytes": 7070
+    },
+    "components/ucs/tests/test_ucs_runtime.py": {
+      "sha256": "c4d963fc092f207f62795e08c46ea87600c377c0aa0b906be6e3eff8a9044ed6",
+      "bytes": 17024
+    },
+    "components/ucs/ucs_runtime.py": {
+      "sha256": "162b6308433e57cf8fcf10334b885b9fb55971508ddeac05996a135e13c63f2f",
+      "bytes": 12910
+    },
+    "components/ucs/ucs_security.py": {
+      "sha256": "51737e192c20e07cf2769f2826c55cc04fb546d97fa7cd6092330630205e5dd6",
+      "bytes": 5129
+    },
     "components/workforce_gliner.py": {
       "sha256": "ce5226270c3c8d742a311e266787b024535f2f0da815cc3b857ba6e2f881c75b",
       "bytes": 1885
@@ -660,8 +676,8 @@
       "bytes": 1251
     },
     "config/stack.env.example": {
-      "sha256": "073a8dca0979687e423eb7571b94f68709a25ad284331cb2c60741fd41cf714c",
-      "bytes": 3668
+      "sha256": "283954446c866ee68c05550c317a0e1de8145f4d2b1988a05df92eeafbe3c7ab",
+      "bytes": 3583
     },
     "config/workforce-support-corpus.jsonl": {
       "sha256": "7f6192ba5e5d386840dd76db296ac4f76d12e103a065755ce9eeaa32a1627464",
@@ -692,8 +708,8 @@
       "bytes": 9201
     },
     "docs/CREATIVE.md": {
-      "sha256": "50188854a9156ea063df9a68f2bbf151daf3de91066c6efaad7add1e34c68f9e",
-      "bytes": 7449
+      "sha256": "d68c9fe3f77a2a455c4d01dbf762ff99ae819f96ec0a7502d65a0b340bdab92b",
+      "bytes": 7447
     },
     "docs/FIRST_RUN.md": {
       "sha256": "429aec8d75cb4fc5361a6cb519303bed1b8c7aebfa78586ec8368c0ba403411a",
@@ -716,16 +732,16 @@
       "bytes": 5458
     },
     "docs/INTEGRATIONS.md": {
-      "sha256": "32aac0a000890633b2f4b98c447bf344d03d94731e8cec2d5c8ec7bbd2756f63",
-      "bytes": 11715
+      "sha256": "d79c5206ef1646316073a309501a524d573ec14c6764f47191244ffb2a982b33",
+      "bytes": 13886
     },
     "docs/LINUX.md": {
       "sha256": "6ad573dacf7e787f8ec0c7dd89f0e970e2a1db84f95ad98eae346d970248141c",
       "bytes": 897
     },
     "docs/MAINTENANCE.md": {
-      "sha256": "0d5747c2f89c7e07ed15223797db84d812cdcddd15f6958c63c60245bbd3027e",
-      "bytes": 8994
+      "sha256": "6109b7399b404c621e66d052fb6659626d186a65e701af55cca83c6e06e46284",
+      "bytes": 10789
     },
     "docs/MEMORY.md": {
       "sha256": "62827357586f2481dd3316297d950b95ea90f444701d53eb100950b5a7292d88",
@@ -735,9 +751,13 @@
       "sha256": "1e3e0baa705a6227b90c90fbcfafd560978582ced3b6ab1596ee108b1891a7c5",
       "bytes": 7433
     },
+    "docs/RECOVERY.md": {
+      "sha256": "474a9cccb689c7b5615e784c99d969c87b2d239e2067cdc0c256570b913a1a12",
+      "bytes": 4803
+    },
     "docs/REFERENCE_MACHINE_RESULTS.md": {
-      "sha256": "067b6ca79c7abccc82345bd948d4ef1e46c48ac619810750fbe17dab4b58f63f",
-      "bytes": 9079
+      "sha256": "9819e4c8e5272b95e31c7f79781667791d35c37e6a424693a0447bc79627f43e",
+      "bytes": 9178
     },
     "docs/RELEASE_REVIEW_2026-10-16.md": {
       "sha256": "6675df720672a1ef5f47e5720e0363623245dad411ec18ffdc15d6660399c878",
@@ -820,8 +840,8 @@
       "bytes": 163
     },
     "manifests/components.json": {
-      "sha256": "ab6b2b8cbc9687a8a7f6d4f2e963fc3aaf193a2433275958e8ac6110e19bd4a8",
-      "bytes": 1522
+      "sha256": "3db73724a4c817ce0bf26c4e59a6d5476e1eba34986d1fdef9016bb72503b2d0",
+      "bytes": 1505
     },
     "manifests/creative-models.json": {
       "sha256": "5078ccba21eee561aea6fe1f9449fd9eeaa14d2e9103a67d073e06887a12d2ca",
@@ -832,20 +852,20 @@
       "bytes": 247
     },
     "manifests/release-files.json": {
-      "sha256": "6eba2f2bc6db7eb0bd99426c3a3474f10893a05988e85e958ac287e4247eb9ba",
-      "bytes": 15181
+      "sha256": "4a7bca675205cf30ac5853d640cc7296d8586c8915f79d8e368094e29bb39d40",
+      "bytes": 16494
     },
     "manifests/skills.json": {
-      "sha256": "5980ae3aae5b9755d73a7e39b1dafd84f9f8784489a21f6143587a9eb9255b6e",
-      "bytes": 4750
+      "sha256": "4b9916aef9c61cbd5d568cc2aa19a6a59441afde0f2fe4dc606ab6af0773fdec",
+      "bytes": 12426
     },
     "manifests/systemd-units.json": {
-      "sha256": "0b8fd3f27422be2a51f1422a42aa0a351d5b8de2c283fb6b89f43344b033a2ee",
-      "bytes": 815
+      "sha256": "0b296a920a33e011f42f2a147198b82cb5acdf9be4ec01c384f70eda02ed9458",
+      "bytes": 758
     },
     "manifests/versions.json": {
-      "sha256": "8c3e1709d0357724f2af495d0cd8d6ee814e194bd974310467af8724d5b07a87",
-      "bytes": 1661
+      "sha256": "7866978b14080ba141d3ef0af5bdf762f2cd0b71563eaf70802fae4b42f38733",
+      "bytes": 1657
     },
     "patches/chatterbox/5de7a54-float32-inputs.patch": {
       "sha256": "be763996d752f516501580045faa6ba3c3461ac76837cfada968788fe0455da9",
@@ -971,6 +991,78 @@
       "sha256": "85ea2490a220cbf0d027175c5a037290afd0cee3b5567c609f5e253eb6473ae5",
       "bytes": 4102
     },
+    "reference/voice/.gitignore": {
+      "sha256": "8ccd4d0a510a1a61216cf2762f3c6321dbfd0424fbf87dc2580cfba032d92b58",
+      "bytes": 102
+    },
+    "reference/voice/README.md": {
+      "sha256": "bebc9bb821ad956eb89e39259140859bf80c0ad0c913c4c51242149416e5043c",
+      "bytes": 5102
+    },
+    "reference/voice/TTS_SST/openwebui_audio_bridge.py": {
+      "sha256": "a991393e044a9107d151b669cd5b8e5f718aaaff10a8ce5affb9cff70d0f132e",
+      "bytes": 16390
+    },
+    "reference/voice/TTS_SST/stt_personalisation.example.json": {
+      "sha256": "cc536bbc574516df6a98a545df646b533cee81f4400399942072dbcef461ba2d",
+      "bytes": 42
+    },
+    "reference/voice/TTS_SST/stt_personalisation.py": {
+      "sha256": "f85d5c65a8d9110ad884c9a8a1965a9386ee203f9f6533291be20b356ee324b9",
+      "bytes": 4510
+    },
+    "reference/voice/TTS_SST/stt_profiles.example.json": {
+      "sha256": "587631122cce62413f48d584a23ad92fd51f45fd19f3fa47d35c6b5853d24a03",
+      "bytes": 659
+    },
+    "reference/voice/TTS_SST/stt_runtime.py": {
+      "sha256": "8e099a89295b11285a99d1b5a0fc7ad2bbd78e81f665df57166be274393d0a56",
+      "bytes": 4688
+    },
+    "reference/voice/TTS_SST/sttctl.py": {
+      "sha256": "74d4eeb0e179977b6353ee1126bcbd23c7beb0c730852905a5e87712b7f18240",
+      "bytes": 3781
+    },
+    "reference/voice/TTS_SST/transcribe.sh": {
+      "sha256": "d38e50c4b5932705b95bb244712ba1ab24d359a4ffe9c21189bb6b1c26d230c7",
+      "bytes": 459
+    },
+    "reference/voice/TTS_SST/transcribe_latest_inbound.sh": {
+      "sha256": "557fe8af75ad31e0a3cd1c15a316915e897722cb295b62c3731afb6f6dbcfdbc",
+      "bytes": 1102
+    },
+    "reference/voice/TTS_SST/transcribe_moonshine.py": {
+      "sha256": "c343d7c8a0674ae0e23c5e0c011a298b4f9ff0869367cf04be57e8af0fa648ec",
+      "bytes": 2397
+    },
+    "reference/voice/TTS_SST/transcribe_parakeet.py": {
+      "sha256": "4734e5d53ee9d2c4758ae8cf343313d72e515d745f2b1d88a8977c01b3944cd7",
+      "bytes": 5429
+    },
+    "reference/voice/TTS_SST/transcribe_tinyasr.py": {
+      "sha256": "941c5769355a3694b56f37aa3c7c5c2d2dec49c22f3dce9c8f3d4238be5c7ca5",
+      "bytes": 6496
+    },
+    "reference/voice/ptt/cohere-dictate-toggle.sh": {
+      "sha256": "1b7ba05977a7b6ed0469c271d901b38e4ae97fc1f6e873982b0bc7e5543872a4",
+      "bytes": 11149
+    },
+    "reference/voice/ptt/cohere_mic_popup.py": {
+      "sha256": "d30e4c5cc86067fdd8fdf32c31ea28810cdf6eefbab86ae0eaf29c6546b8a8e2",
+      "bytes": 6615
+    },
+    "reference/voice/ptt/scrolllock-repeat-monitor.py": {
+      "sha256": "95b68a4a74e769cbb74d8a37d2a3962acf6fa82dc987c6799a4d2f1b55b57d06",
+      "bytes": 4155
+    },
+    "reference/voice/scripts/stt_quality.py": {
+      "sha256": "d1650e0796fd612456c802c10627cc10115634a3b63d9cd8833d63f5a84a9e34",
+      "bytes": 9240
+    },
+    "reference/voice/scripts/tinyasr_quality.py": {
+      "sha256": "a07fb736a2bf67f4ec427382432e0f33fe944ef6a3e3800036b1274b03362b18",
+      "bytes": 6724
+    },
     "systemd/chatterbox-nano.service": {
       "sha256": "bf1d20ce2afabb9f275a609de55381c1d1d460c2891100975d61ab3e9e58d32c",
       "bytes": 456
@@ -978,14 +1070,6 @@
     "systemd/chatterbox-voice-app.service": {
       "sha256": "05d36c5508474bdaa0d3172a34e237571beb41d8a0f85e44bfc74797687a08d7",
       "bytes": 791
-    },
-    "systemd/cutroom-backend.service": {
-      "sha256": "f4ea3050e9901468695aa75337679adb701e909900ec468a7e063e462e4caf2e",
-      "bytes": 738
-    },
-    "systemd/cutroom-ui.service": {
-      "sha256": "89686176678b227b120710569eddaa8b11d3251981643fbda091032f1530f245",
-      "bytes": 584
     },
     "systemd/minimax-music-api.service": {
       "sha256": "816ff59f2eab6a69c74ff17b743c8a087081dab8c2900e037df65d615296acaa",
@@ -1076,8 +1160,8 @@
       "bytes": 1999
     },
     "tests/test_companions.py": {
-      "sha256": "34cd10302d668a14b8b35bf5c1a5304c55f05a40b42c089cffd3e279ca8fa8e5",
-      "bytes": 2561
+      "sha256": "4e115d7552a223e1bceb228658278a42d04260a5a0995d1e3d935375bee671d6",
+      "bytes": 1749
     },
     "tests/test_creative.py": {
       "sha256": "5ee694b5652a1da427e54d66d53d0083e3f097373b36c3fa90c4d880cbd55dd6",
@@ -1086,10 +1170,6 @@
     "tests/test_creative_ui.py": {
       "sha256": "ba4de08bf1354f8b9f64f1e3479ad2ae34d81235e7ead2d9609843fb597ce612",
       "bytes": 7108
-    },
-    "tests/test_cutroom_integrity.py": {
-      "sha256": "4189174789d064038c9702a6b0b80709729cb5baec9f06a2c66dcbe572b7ba65",
-      "bytes": 8622
     },
     "tests/test_dictation.py": {
       "sha256": "bbd6f4908564198b7f34e1d79b4f3ebcfb7ac593b6280ed257ae642c137ecc5f",
@@ -1244,8 +1324,8 @@
       "bytes": 937
     },
     "tools/install.py": {
-      "sha256": "5cf125f600c8b54b5ce325d1f5ead6d990657a9fc00bc9ad39dd771ac15a2047",
-      "bytes": 45647
+      "sha256": "215d89dcb61cf08360e26af4dc25494ed05c7be84312261121e4da584819c2ac",
+      "bytes": 45247
     },
     "tools/install_tinyasr.py": {
       "sha256": "5d5495da425d1988d361c9ef79697903fc4c5d4c404a2f18d2b3903a0afc4d21",
@@ -1292,8 +1372,8 @@
       "bytes": 165
     },
     "workspace-template/SOUL.md": {
-      "sha256": "59ad1f01595e2a39115d880ecbfe8736a199e97275016f75e43af7728c0d1e13",
-      "bytes": 174
+      "sha256": "b3998a7bb5ad24000519cf162ad393de3b5344d639e56654ab9de24f9f55a027",
+      "bytes": 1278
     },
     "workspace-template/USER.md": {
       "sha256": "b44d7a2f81be9c2d5939a1fc79e09fefe47acd4cfd61a62c877f27300d64bd11",
