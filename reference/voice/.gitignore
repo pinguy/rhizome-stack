@@ -1,0 +1,5 @@
+/models/
+/state/
+/TTS_SST/stt_profiles.json
+/TTS_SST/stt_personalisation.json
+/TTS_SST/transcript.txt

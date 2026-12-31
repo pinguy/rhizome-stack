@@ -1,0 +1,23 @@
+{
+  "parakeet": {
+    "python": "/absolute/path/to/parakeet/venv/bin/python",
+    "worker": "transcribe_parakeet.py",
+    "model": "/absolute/path/to/parakeet/encoder.int8.onnx",
+    "env": {
+      "PARAKEET_ROOT": "/absolute/path/to/parakeet",
+      "PARAKEET_THREADS": "4"
+    }
+  },
+  "tinyasr": {
+    "python": "/usr/bin/python3",
+    "worker": "transcribe_tinyasr.py",
+    "model": "/absolute/path/to/tinyasr/en-ru-uk.tzf",
+    "env": {
+      "TINYASR_ROOT": "/absolute/path/to/tinyasr",
+      "TINYASR_MODEL": "/absolute/path/to/tinyasr/en-ru-uk.tzf",
+      "TINYASR_LANGUAGE": "en",
+      "TINYASR_THREADS": "4"
+    },
+    "collapse_loops": true
+  }
+}

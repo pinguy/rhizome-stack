@@ -32,7 +32,8 @@ CPU-only, `ink`/`en_gb`, 24 kHz mono). See the
 The portable voice option and bridge’s engine-less default remain Chatterbox:
 
 - Chatterbox-Nano TTS runs CPU-only and starts on demand;
-- faster-whisper Large-v3 Turbo runs CPU INT8 for speech recognition;
+- the reference recogniser now runs Parakeet TDT 0.6B v3 INT8 on CPU with
+  TinyASR as fallback (see the [31 December recovery snapshot](../reference/voice/README.md));
 - the TTS process stays warm for follow-up requests, then exits after its
   configured idle window; and
 - the OpenAI-compatible bridge lets Open WebUI and OpenClaw share the same

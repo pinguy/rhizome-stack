@@ -1,5 +1,34 @@
 # Updating and troubleshooting
 
+## Reference stack backup
+
+This repository is an off-box source backup for verified reference-stack
+changes as well as the portable distribution. Mirror portable code, pinned
+upstream references and sanitised validation and rollback instructions after
+local verification. Never mirror the running workspace wholesale: credentials,
+populated configuration, recordings, weights, memory and state need private
+backups. Publishing source here does not deploy it, restart a service, or
+create a downloadable release.
+
+The reference machine keeps its customised OpenClaw baseline. Its upstream
+watch is read-only: report potentially applicable security or essential
+compatibility fixes, verify the relevant downstream path, and test a minimal
+backport against a disposable copy before installing it with a verified
+rollback. Do not upgrade the whole stack or change the version pin just to
+take a fix. The 31 December review did not deploy a security patch.
+
+Reference model watches notify about verified updates without downloading or
+switching weights. Speech recognition runs CPU-only; chat inference keeps
+the GPU. Where the reference Strata provider is already configured, the
+global and main-agent chat primary is `strata/qwen4:35b-a3b-q4_K_M`, with
+empty automatic fallback lists. Other registered models remain available for
+explicit selection. A saved per-chat override can supersede a default; clear
+the override (`model: null` on the gateway session patch), not the chat
+history, when an existing session is meant to inherit. Verify the effective
+model after reopening the app and restarting the gateway, and check that
+manual models still appear. This is not a change to the portable installer's
+provider defaults.
+
 ## Update a working installation
 
 Keep your working configuration and data backed up. From a clean checkout:

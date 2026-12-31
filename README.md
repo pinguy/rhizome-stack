@@ -28,8 +28,9 @@ Measured on the author's HP Z440 (Xeon E5-2673 v4, 64 GiB ECC RAM, RTX 3060
 
 - **Voice without using either GPU:** Open WebUI selects Scylla’s Band TTS
   (LiteRT/XNNPACK, `ink` British-English voice) on CPU. Chatterbox-Nano remains
-  the bridge’s engine-less default and the packaged voice option. Telegram TinyASR
-  handles speech-to-text on CPU. See the [speech setup and evidence](docs/STACK_UPDATE_2026-12-10.md#open-webui-speech-scyllas-band-on-cpu).
+  the bridge’s engine-less default and the packaged voice option. The reference
+  deployment uses Parakeet INT8 on CPU with TinyASR as fallback; the portable
+  installer still uses TinyASR. See the [voice recovery source and evidence](reference/voice/README.md).
 - **Gyro-S:** 40.4 token/s median on the RTX 3060 alone. Adding the GTX 1660
   reduced it to 35.4 token/s, so that apparently clever placement was rejected.
 - **Gyro-Coder-L:** 20–23 token/s with the RTX 3060 as the main cache and the

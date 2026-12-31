@@ -325,6 +325,24 @@
     "tests/test_bppf.py",
     "tools/bppf/bppf_score.py",
     "tools/bppf/fixtures.py",
-    "tools/bppf/review.py"
+    "tools/bppf/review.py",
+    "reference/voice/.gitignore",
+    "reference/voice/README.md",
+    "reference/voice/TTS_SST/openwebui_audio_bridge.py",
+    "reference/voice/TTS_SST/stt_personalisation.example.json",
+    "reference/voice/TTS_SST/stt_personalisation.py",
+    "reference/voice/TTS_SST/stt_profiles.example.json",
+    "reference/voice/TTS_SST/stt_runtime.py",
+    "reference/voice/TTS_SST/sttctl.py",
+    "reference/voice/TTS_SST/transcribe.sh",
+    "reference/voice/TTS_SST/transcribe_latest_inbound.sh",
+    "reference/voice/TTS_SST/transcribe_moonshine.py",
+    "reference/voice/TTS_SST/transcribe_parakeet.py",
+    "reference/voice/TTS_SST/transcribe_tinyasr.py",
+    "reference/voice/ptt/cohere-dictate-toggle.sh",
+    "reference/voice/ptt/cohere_mic_popup.py",
+    "reference/voice/ptt/scrolllock-repeat-monitor.py",
+    "reference/voice/scripts/stt_quality.py",
+    "reference/voice/scripts/tinyasr_quality.py"
   ]
 }
